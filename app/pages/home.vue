@@ -30,6 +30,7 @@ const toolkit = ['Go', 'Node.js', 'Laravel', 'Flutter', 'Vue', 'PostgreSQL', 'My
 
 const gear = [
   { label: 'OS', value: 'Arch Linux' },
+  { label: 'Window manager', value: 'Hyprland' },
   { label: 'Laptop', value: 'ASUS VivoBook 14 (M1403QA)' },
   { label: 'Keyboard', value: 'Leobog Hi75C Pro' },
   { label: 'Editor', value: 'Neovim' },
