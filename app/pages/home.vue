@@ -145,10 +145,10 @@ const gear = [
         <h2 class="type-title mt-4">Gear</h2>
         <p class="type-sub mt-4 max-w-xs text-paper/55">The setup I use to write, test, and ship code every day.</p>
       </div>
-      <div class="terminal-pane reveal-up-delay">
-        <article v-for="item in gear" :key="item.label" class="grid gap-2 border-b border-line p-5 last:border-b-0 sm:grid-cols-[1fr_auto] sm:items-center sm:gap-6 sm:p-6">
-          <h3 class="text-xl font-bold uppercase tracking-tight">{{ item.value }}</h3>
-          <p class="type-meta text-paper/45 sm:text-right">{{ item.label }}</p>
+      <div class="terminal-pane reveal-up-delay grid sm:grid-cols-2">
+        <article v-for="item in gear" :key="item.label" class="flex flex-col justify-between gap-2 border-b border-line p-5 sm:[&:nth-child(odd)]:border-r sm:[&:nth-last-child(-n+2)]:border-b-0 sm:p-6">
+          <h3 class="text-lg font-bold uppercase tracking-tight sm:text-xl">{{ item.value }}</h3>
+          <p class="type-meta text-paper/45">{{ item.label }}</p>
         </article>
       </div>
     </div>
