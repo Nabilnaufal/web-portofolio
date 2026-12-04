@@ -2,7 +2,6 @@
 const route = useRoute();
 const navItems = [
   { id: 'home', label: 'home' },
-  { id: 'stack', label: 'stack' },
   { id: 'work', label: 'work' },
   { id: 'contact', label: 'contact' },
 ];
@@ -20,7 +19,7 @@ const navItems = [
 
       <NuxtPage :transition="{ name: 'page', mode: 'out-in' }" />
 
-      <footer class="flex flex-col justify-between gap-3 border-t border-line px-5 py-5 text-[9px] uppercase tracking-wider text-paper/35 sm:flex-row sm:px-8 lg:px-12"><span>© 2024 naufal nabil / built with intention</span><span>no templates. just useful software<span class="cursor-blink text-paper">_</span></span></footer>
+      <footer class="flex flex-col justify-between gap-3 border-t border-line px-5 py-5 text-[9px] uppercase tracking-wider text-paper/35 sm:flex-row sm:px-8 lg:px-12"><span>© 2026 naufal nabil / built with intention</span><span>no templates. just useful software<span class="cursor-blink text-paper">_</span></span></footer>
     </div>
   </main>
 </template>
