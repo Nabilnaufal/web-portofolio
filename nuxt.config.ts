@@ -2,6 +2,12 @@ export default defineNuxtConfig({
   compatibilityDate: '2026-12-04',
   devtools: { enabled: false },
   css: ['~/assets/css/main.css'],
+  postcss: {
+    plugins: {
+      tailwindcss: {},
+      autoprefixer: {},
+    },
+  },
   app: {
     head: {
       htmlAttrs: { lang: 'id' },
