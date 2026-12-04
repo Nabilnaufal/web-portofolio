@@ -29,12 +29,13 @@ const skills = [
 const toolkit = ['Go', 'Node.js', 'Laravel', 'Flutter', 'Vue', 'PostgreSQL', 'MySQL', 'Redis', 'Docker'];
 
 const gear = [
-  { label: 'OS', value: 'Linux' },
-  { label: 'Laptop', value: 'Daily driver / 14-inch' },
-  { label: 'Keyboard', value: 'Compact mechanical' },
+  { label: 'OS', value: 'Arch Linux' },
+  { label: 'Laptop', value: 'ASUS VivoBook 14 (M1403QA)' },
+  { label: 'Keyboard', value: 'Leobog Hi75C Pro' },
   { label: 'Editor', value: 'Neovim' },
   { label: 'AI tooling', value: 'OpenCode' },
-  { label: 'Terminal', value: 'zsh' },
+  { label: 'Terminal', value: 'kitty' },
+  { label: 'Shell', value: 'fish' },
 ];
 </script>
 
