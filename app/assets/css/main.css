@@ -43,6 +43,12 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .pixel-border { box-shadow: 4px 4px 0 #e6e6e6; }
 .text-balance { text-wrap: balance; }
 .font-pixel { font-family: 'JetBrainsMono Nerd Font', 'JetBrains Mono', monospace; font-weight: 800; letter-spacing: -.06em; }
+.type-master { font-family: 'JetBrainsMono Nerd Font', 'JetBrains Mono', monospace; font-size: clamp(2.75rem, 8vw, 6.5rem); font-weight: 800; line-height: .9; letter-spacing: -.05em; text-transform: uppercase; }
+.type-title { font-family: 'JetBrainsMono Nerd Font', 'JetBrains Mono', monospace; font-size: clamp(2rem, 4.5vw, 3.25rem); font-weight: 800; line-height: .98; letter-spacing: -.04em; text-transform: uppercase; }
+.type-body { font-size: 1rem; line-height: 1.85; }
+.type-sub { font-size: .8125rem; line-height: 1.7; }
+.type-label { font-size: .6875rem; line-height: 1.4; letter-spacing: .16em; text-transform: uppercase; }
+.type-meta { font-size: .5625rem; line-height: 1.4; letter-spacing: .2em; text-transform: uppercase; }
 .tech-name-stack { line-height: .96; }
 .tech-name-slot { display: block; width: min(100%, 400px); height: 2.08em; }
 .cursor-blink { animation: blink 1s steps(2, start) infinite; }
