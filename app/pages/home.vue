@@ -8,7 +8,7 @@ const details = [
   { label: 'Status', value: 'Open to freelance work' },
 ];
 
-const focusAreas = [
+const skills = [
   {
     title: 'Backend systems',
     description: 'APIs, authentication, queues, and data models built to stay reliable as they grow.',
@@ -109,13 +109,21 @@ const gear = [
       </div>
     </div>
 
-    <div class="mt-3 grid gap-3 md:grid-cols-3">
-      <article v-for="(area, index) in focusAreas" :key="area.title" class="terminal-pane reveal-up p-5 sm:p-6">
-        <p class="type-meta text-paper/35">0{{ index + 1 }}</p>
-        <h2 class="mt-3 text-xl font-bold uppercase tracking-tight">{{ area.title }}</h2>
-        <p class="type-sub mt-3 text-paper/60">{{ area.description }}</p>
-        <p class="type-meta mt-5 border-t border-line pt-4 text-paper/45">{{ area.stack }}</p>
-      </article>
+    <div class="mt-3 grid gap-3 lg:grid-cols-[.8fr_1.2fr]">
+      <div class="terminal-pane reveal-up p-6 sm:p-8">
+        <p class="type-label text-paper/40">02 / skills</p>
+        <h2 class="type-title mt-4">Skills.</h2>
+        <p class="type-sub mt-4 max-w-xs text-paper/55">The areas I work in most days, and the tools I reach for.</p>
+      </div>
+      <div class="terminal-pane reveal-up-delay">
+        <article v-for="area in skills" :key="area.title" class="grid gap-3 border-b border-line p-5 last:border-b-0 sm:grid-cols-[1fr_auto] sm:items-start sm:gap-6 sm:p-6">
+          <div>
+            <h3 class="text-xl font-bold uppercase tracking-tight">{{ area.title }}</h3>
+            <p class="type-sub mt-2 max-w-xl text-paper/60">{{ area.description }}</p>
+          </div>
+          <p class="type-meta text-paper/45 sm:pt-1 sm:text-right">{{ area.stack }}</p>
+        </article>
+      </div>
     </div>
 
     <div class="terminal-pane mt-3 p-5 sm:p-6">
