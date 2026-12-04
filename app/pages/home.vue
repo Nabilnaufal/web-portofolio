@@ -27,6 +27,15 @@ const focusAreas = [
 ];
 
 const toolkit = ['Go', 'Node.js', 'Laravel', 'Flutter', 'Vue', 'PostgreSQL', 'MySQL', 'Redis', 'Docker'];
+
+const gear = [
+  { label: 'OS', value: 'Linux' },
+  { label: 'Laptop', value: 'Daily driver / 14-inch' },
+  { label: 'Keyboard', value: 'Compact mechanical' },
+  { label: 'Editor', value: 'Neovim' },
+  { label: 'AI tooling', value: 'OpenCode' },
+  { label: 'Terminal', value: 'zsh' },
+];
 </script>
 
 <template>
@@ -109,13 +118,33 @@ const toolkit = ['Go', 'Node.js', 'Laravel', 'Flutter', 'Vue', 'PostgreSQL', 'My
       </article>
     </div>
 
-    <div class="terminal-pane mt-3 flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
-      <div>
-        <p class="type-meta text-paper/35">current toolkit</p>
-        <div class="mt-3 flex flex-wrap gap-2">
-          <span v-for="tool in toolkit" :key="tool" class="type-meta border border-line px-2 py-1 text-paper/55">{{ tool }}</span>
+    <div class="terminal-pane mt-3 p-5 sm:p-6">
+      <div class="flex items-center justify-between">
+        <p class="type-label text-paper/40">current toolkit</p>
+        <span class="type-meta text-paper/30">{{ toolkit.length }} tools</span>
+      </div>
+      <div class="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3">
+        <div v-for="tool in toolkit" :key="tool" class="type-sub flex items-center gap-2.5 border-b border-line/60 pb-2 text-paper/70">
+          <span class="size-1 shrink-0 rounded-full bg-paper/40"></span>{{ tool }}
         </div>
       </div>
+    </div>
+
+    <div class="terminal-pane mt-3 p-5 sm:p-6">
+      <div class="flex items-center justify-between">
+        <p class="type-label text-paper/40">gear i use</p>
+        <span class="type-meta text-paper/30">daily setup</span>
+      </div>
+      <dl class="mt-4 grid gap-x-10 sm:grid-cols-2">
+        <div v-for="item in gear" :key="item.label" class="flex items-baseline justify-between gap-4 border-b border-line/60 py-3">
+          <dt class="type-meta text-paper/35">{{ item.label }}</dt>
+          <dd class="type-sub text-right text-paper/75">{{ item.value }}</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="terminal-pane mt-3 flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+      <p class="type-sub max-w-2xl text-paper/60">Want to see how these tools turn into real products?</p>
       <NuxtLink class="type-label shrink-0 border border-line px-4 py-3 text-paper/70 transition-colors hover:border-paper hover:text-paper" to="/work">
         see selected work →
       </NuxtLink>
