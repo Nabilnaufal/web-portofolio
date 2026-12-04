@@ -1,15 +1,124 @@
 <script setup>
 import profilePhoto from '~/assets/images/retro-self-portrait.png';
+
+const details = [
+  { label: 'Role', value: 'Backend & mobile developer' },
+  { label: 'Location', value: 'Medan, Indonesia / UTC+7' },
+  { label: 'Focus', value: 'Useful, maintainable software' },
+  { label: 'Status', value: 'Open to freelance work' },
+];
+
+const focusAreas = [
+  {
+    title: 'Backend systems',
+    description: 'APIs, authentication, queues, and data models built to stay reliable as they grow.',
+    stack: 'Go · Node.js · Laravel',
+  },
+  {
+    title: 'Mobile apps',
+    description: 'Lightweight Flutter apps with offline-first data and clear, predictable interactions.',
+    stack: 'Flutter · Firebase',
+  },
+  {
+    title: 'Data & storage',
+    description: 'Schemas, queries, and caching that keep products fast and easy to reason about.',
+    stack: 'PostgreSQL · MySQL · Redis',
+  },
+];
+
+const toolkit = ['Go', 'Node.js', 'Laravel', 'Flutter', 'Vue', 'PostgreSQL', 'MySQL', 'Redis', 'Docker'];
 </script>
 
 <template>
-  <section class="page-view border-b border-line px-5 py-8 sm:px-8 lg:px-12 lg:py-10">
-    <div class="mb-3 flex items-center justify-between text-[9px] uppercase tracking-[.2em] text-paper/35"><span>session_00 / profile.sys</span><span>read-only · node_026</span></div>
-    <div class="terminal-layout grid gap-3 lg:grid-cols-[.72fr_1.7fr_.72fr]">
-      <div class="terminal-pane reveal-up"><div class="terminal-bar"><span>DIRECTORY</span><span>01</span></div><div class="type-sub p-4 text-paper/65"><p class="text-paper/35">/home/naufal</p><p class="mt-3 text-paper">&gt; profile/</p><p class="pl-4">├── bio.txt</p><p class="pl-4">├── stack.json</p><p class="pl-4">└── contact.sh</p><div class="mt-7 border-t border-line pt-4 text-paper/40"><p>MEM: 64K</p><p>NODE: ID-JKT-026</p><p>STATUS: <span class="text-paper">ONLINE</span></p></div></div></div>
-      <div class="terminal-pane terminal-focus reveal-up-delay"><div class="terminal-bar"><span>USER_PROFILE.EXE</span><span class="text-paper">[ RUNNING ]</span></div><div class="p-5 sm:p-7"><div class="flex flex-col gap-6 sm:flex-row sm:items-center"><div class="profile-photo size-28 shrink-0"><img :src="profilePhoto" alt="Pixel portrait of Naufal Nabil" /></div><div><p class="mb-2 text-[10px] uppercase tracking-[.25em] text-paper/40">identity loaded</p><h1 class="type-master">Naufal<br /><TextType text="Nabil" as="span" :typing-speed="110" :pause-duration="1200" :deleting-speed="65" cursor-character="|" cursor-class-name="text-paper/30" class-name="text-white" /></h1><p class="type-label mt-3 text-paper/60">backend &amp; mobile developer</p></div></div><div class="type-sub mt-7 grid gap-4 border-t border-line pt-5 sm:grid-cols-2"><div><p class="type-meta text-paper/35">MISSION</p><p>turn complex problems into useful software.</p></div><div><p class="type-meta text-paper/35">LOCATION</p><p>Medan, Indonesia / UTC+7</p></div></div><div class="type-sub mt-6 border-t border-line pt-4 uppercase text-paper/55"><span class="text-paper">$</span> whoami → <TextType text="naufal_nabil" as="span" :typing-speed="85" :pause-duration="1600" :deleting-speed="45" :show-cursor="false" class-name="text-paper" /><span class="cursor-blink text-paper">_</span></div></div></div>
-      <div class="terminal-pane reveal-up-delay"><div class="terminal-bar"><span>SYSTEM_MONITOR</span><span>03</span></div><div class="space-y-5 p-4 type-sub uppercase"><div><div class="mb-2 flex justify-between text-paper/45"><span>backend</span><span>92%</span></div><div class="meter"><i style="width: 92%"></i></div></div><div><div class="mb-2 flex justify-between text-paper/45"><span>mobile</span><span>84%</span></div><div class="meter"><i style="width: 84%"></i></div></div><div><div class="mb-2 flex justify-between text-paper/45"><span>curiosity</span><span>∞</span></div><div class="meter"><i style="width: 100%"></i></div></div><div class="border-t border-line pt-4 text-paper/40"><p>UPTIME: 05Y 03M</p><p>BUILD: STABLE</p><p>CHANNEL: OPEN</p></div></div></div>
+  <section class="border-b border-line px-5 py-8 sm:px-8 lg:px-12 lg:py-12">
+    <div class="mb-3 flex items-center justify-between text-[9px] uppercase tracking-[.2em] text-paper/35">
+      <span>session_00 / introduction</span>
+      <span>read-only · node_026</span>
     </div>
-    <div class="type-label mt-3 flex flex-wrap items-center justify-between gap-4 border border-line bg-[#111111] px-4 py-3 text-paper/55"><span>&gt; intro --full // backend systems &amp; mobile experiences</span><NuxtLink class="type-meta border border-paper bg-paper px-3 py-2 font-bold text-ink transition-transform hover:translate-x-0.5 hover:translate-y-0.5" to="/work">open work ↘</NuxtLink></div>
+
+    <div class="grid gap-3 lg:grid-cols-[1.45fr_.75fr]">
+      <div class="terminal-pane reveal-up p-6 sm:p-10">
+        <p class="type-label text-paper/40">01 / introduction</p>
+        <h1 class="type-master mt-5">
+          Naufal<br />
+          <TextType
+            text="Nabil"
+            as="span"
+            :typing-speed="110"
+            :pause-duration="1400"
+            :deleting-speed="65"
+            cursor-character="|"
+            cursor-class-name="text-paper/30"
+            class-name="text-white"
+          />
+        </h1>
+        <p class="type-body mt-6 max-w-2xl text-paper/65">
+          I am a backend and mobile developer based in Medan. I build systems that are simple to use,
+          straightforward to maintain, and reliable when real people start depending on them.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <NuxtLink
+            class="type-label border border-paper bg-paper px-4 py-3 font-bold text-ink transition-transform hover:translate-x-0.5 hover:translate-y-0.5"
+            to="/work"
+          >
+            view work ↗
+          </NuxtLink>
+          <NuxtLink
+            class="type-label border border-line px-4 py-3 text-paper/70 transition-colors hover:border-paper hover:text-paper"
+            to="/contact"
+          >
+            get in touch
+          </NuxtLink>
+        </div>
+        <dl class="mt-10 grid gap-x-6 gap-y-4 border-t border-line pt-6 sm:grid-cols-2">
+          <div v-for="detail in details" :key="detail.label">
+            <dt class="type-meta text-paper/35">{{ detail.label }}</dt>
+            <dd class="type-sub mt-1 text-paper/70">{{ detail.value }}</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="flex flex-col gap-3">
+        <div class="terminal-pane reveal-up-delay p-4">
+          <div class="profile-photo aspect-square">
+            <img :src="profilePhoto" alt="Pixel portrait of Naufal Nabil" />
+          </div>
+          <p class="type-meta mt-3 text-paper/35">pixel self-portrait / 2026</p>
+        </div>
+        <div class="terminal-pane reveal-up-delay p-5">
+          <div class="flex items-center justify-between">
+            <p class="type-label text-paper/40">status</p>
+            <span class="flex items-center gap-2 type-meta text-paper"><i class="pulse-dot size-1.5 rounded-full bg-paper"></i> online</span>
+          </div>
+          <h2 class="mt-4 text-3xl font-extrabold uppercase tracking-tight">Available</h2>
+          <p class="type-sub mt-2 text-paper/60">Freelance, collaborations, and interesting problems.</p>
+          <div class="type-meta mt-5 space-y-1.5 border-t border-line pt-4 text-paper/40">
+            <p>response time / 1–2 days</p>
+            <p>channel / open</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-3 grid gap-3 md:grid-cols-3">
+      <article v-for="(area, index) in focusAreas" :key="area.title" class="terminal-pane reveal-up p-5 sm:p-6">
+        <p class="type-meta text-paper/35">0{{ index + 1 }}</p>
+        <h2 class="mt-3 text-lg font-bold uppercase tracking-tight">{{ area.title }}</h2>
+        <p class="type-sub mt-3 text-paper/60">{{ area.description }}</p>
+        <p class="type-meta mt-5 border-t border-line pt-4 text-paper/45">{{ area.stack }}</p>
+      </article>
+    </div>
+
+    <div class="terminal-pane mt-3 flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+      <div>
+        <p class="type-meta text-paper/35">current toolkit</p>
+        <div class="mt-3 flex flex-wrap gap-2">
+          <span v-for="tool in toolkit" :key="tool" class="type-meta border border-line px-2 py-1 text-paper/55">{{ tool }}</span>
+        </div>
+      </div>
+      <NuxtLink class="type-label shrink-0 border border-line px-4 py-3 text-paper/70 transition-colors hover:border-paper hover:text-paper" to="/work">
+        see selected work →
+      </NuxtLink>
+    </div>
   </section>
 </template>
