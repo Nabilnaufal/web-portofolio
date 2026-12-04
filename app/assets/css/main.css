@@ -2,9 +2,31 @@
 @tailwind components;
 @tailwind utilities;
 
+@font-face {
+  font-family: 'JetBrainsMono Nerd Font';
+  src: url('../fonts/JetBrainsMonoNerdFont-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrainsMono Nerd Font';
+  src: url('../fonts/JetBrainsMonoNerdFont-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrainsMono Nerd Font';
+  src: url('../fonts/JetBrainsMonoNerdFont-ExtraBold.woff2') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   color-scheme: dark;
-  font-family: 'Courier New', Courier, monospace;
+  font-family: 'JetBrainsMono Nerd Font', 'JetBrains Mono', monospace;
   background: #0b0b0b;
   color: #dedede;
   font-synthesis: none;
@@ -20,7 +42,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 ::selection { background: #e6e6e6; color: #0b0b0b; }
 .pixel-border { box-shadow: 4px 4px 0 #e6e6e6; }
 .text-balance { text-wrap: balance; }
-.font-pixel { font-family: 'JetBrains Mono', 'Courier New', monospace; font-weight: 800; letter-spacing: -.06em; text-shadow: 1px 0 0 currentColor; }
+.font-pixel { font-family: 'JetBrainsMono Nerd Font', 'JetBrains Mono', monospace; font-weight: 800; letter-spacing: -.06em; }
 .tech-name-stack { line-height: .96; }
 .tech-name-slot { display: block; width: min(100%, 400px); height: 2.08em; }
 .cursor-blink { animation: blink 1s steps(2, start) infinite; }
