@@ -1,6 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: ['./index.html', './src/**/*.{vue,js}'],
+  content: ['./app/**/*.{vue,js,ts}', './nuxt.config.ts'],
   theme: {
     extend: {
       colors: {
