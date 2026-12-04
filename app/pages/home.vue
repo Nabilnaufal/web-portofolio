@@ -112,7 +112,7 @@ const gear = [
     <div class="mt-3 grid gap-3 lg:grid-cols-[.8fr_1.2fr]">
       <div class="terminal-pane reveal-up p-6 sm:p-8">
         <p class="type-label text-paper/40">02 / skills</p>
-        <h2 class="type-title mt-4">Skills.</h2>
+        <h2 class="type-title mt-4">Skills</h2>
         <p class="type-sub mt-4 max-w-xs text-paper/55">The areas I work in most days, and the tools I reach for.</p>
       </div>
       <div class="terminal-pane reveal-up-delay">
@@ -128,7 +128,7 @@ const gear = [
 
     <div class="terminal-pane mt-3 p-5 sm:p-6">
       <div class="flex items-center justify-between">
-        <p class="type-label text-paper/40">current toolkit</p>
+        <p class="type-label text-paper/40">languages and tools</p>
         <span class="type-meta text-paper/30">{{ toolkit.length }} tools</span>
       </div>
       <div class="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3">
