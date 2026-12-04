@@ -1,11 +1,54 @@
 <script setup>
-import { filters, projects } from '~/data/portfolio';
-
-const activeFilter = ref('all');
-const selectedProject = ref(null);
-const filteredProjects = computed(() => activeFilter.value === 'all' ? projects : projects.filter((project) => project.type === activeFilter.value));
+import { projects } from '~/data/portfolio';
 </script>
 
 <template>
-  <section class="page-view border-b border-line px-5 py-8 sm:px-8 lg:px-12 lg:py-10"><div class="mb-3 flex items-center justify-between text-[9px] uppercase tracking-[.2em] text-paper/35"><span>session_02 / projects.db</span><span>read-only · node_026</span></div><div class="mb-5 flex flex-col justify-between gap-4 sm:flex-row sm:items-end"><div><p class="type-label mb-3 text-paper">/ project_registry</p><h1 class="type-title">things shipped<span class="text-paper">.</span></h1></div><div class="type-meta flex gap-2"><button v-for="filter in filters" :key="filter.id" :class="['border px-3 py-2 transition-colors', activeFilter === filter.id ? 'border-paper bg-paper text-ink' : 'border-line text-paper/45 hover:border-paper hover:text-paper']" @click="activeFilter = filter.id">{{ filter.label }}</button></div></div><div class="terminal-pane overflow-hidden"><div class="terminal-bar"><span>PROJECTS / INDEX.DB</span><span>{{ filteredProjects.length }} RECORDS</span></div><div class="hidden grid-cols-[60px_1fr_120px_120px] gap-4 border-b border-line px-4 py-3 type-meta text-paper/35 sm:grid"><span>id</span><span>project</span><span>type</span><span>status</span></div><button v-for="project in filteredProjects" :key="project.id" class="work-row group grid w-full grid-cols-[42px_1fr_auto] gap-3 border-b border-line px-4 py-4 text-left transition-colors hover:bg-paper hover:text-ink sm:grid-cols-[60px_1fr_120px_120px] sm:gap-4" @click="selectedProject = project"><span class="type-meta text-paper/35 group-hover:text-ink/50">{{ project.id }}</span><span><strong class="type-sub block font-bold uppercase">{{ project.name }}</strong><small class="type-sub mt-1 block max-w-xl text-paper/45 group-hover:text-ink/60">{{ project.description }}</small></span><span class="type-label hidden self-center text-paper/45 group-hover:text-ink/60 sm:block">{{ project.type }}</span><span class="type-label self-center text-paper/50 group-hover:text-ink/60">inspect ↗</span></button></div><Transition name="terminal-modal"><div v-if="selectedProject" class="fixed inset-0 z-30 grid place-items-center bg-ink/85 p-5 backdrop-blur-sm" @click.self="selectedProject = null"><div class="pixel-border w-full max-w-lg border border-paper bg-[#111111] p-6 sm:p-8"><div class="mb-8 flex items-start justify-between"><div><p class="type-meta mb-2 text-paper">project / {{ selectedProject.id }}</p><h2 class="type-title">{{ selectedProject.name }}</h2></div><button class="text-paper/50 hover:text-paper" aria-label="Close project details" @click="selectedProject = null">[ x ]</button></div><p class="type-body text-paper/65">{{ selectedProject.description }}</p><div class="type-label mt-7 grid grid-cols-2 gap-4 border-y border-line py-5"><div><p class="mb-2 text-paper/35">stack</p><p>{{ selectedProject.stack.join(' · ') }}</p></div><div><p class="mb-2 text-paper/35">result</p><p class="text-paper">{{ selectedProject.metric }}</p></div></div><button class="type-label mt-7 border border-paper/30 px-4 py-2 text-paper/65 hover:border-paper hover:text-paper" @click="selectedProject = null">close window</button></div></div></Transition></section>
+  <section class="border-b border-line px-5 py-8 sm:px-8 lg:px-12 lg:py-12">
+    <div class="mb-3 flex items-center justify-between text-[9px] uppercase tracking-[.2em] text-paper/35">
+      <span>session_01 / selected work</span>
+      <span>{{ projects.length }} projects · node_026</span>
+    </div>
+
+    <div class="mb-8 max-w-3xl">
+      <p class="type-label text-paper/40">02 / selected work</p>
+      <h1 class="type-title mt-4">Things I have shipped.</h1>
+      <p class="type-body mt-5 text-paper/60">
+        A small collection of backend and mobile projects. Each one started with a practical problem
+        and ended with something people could actually use.
+      </p>
+    </div>
+
+    <div class="grid gap-3 lg:grid-cols-3">
+      <article
+        v-for="project in projects"
+        :key="project.id"
+        class="terminal-pane flex flex-col p-5 transition-colors hover:border-paper/60 sm:p-6"
+      >
+        <div class="type-meta flex items-center justify-between text-paper/35">
+          <span>{{ project.id }}</span>
+          <span>{{ project.type }} / {{ project.year }}</span>
+        </div>
+        <h2 class="mt-5 text-2xl font-extrabold uppercase tracking-tight">{{ project.name }}</h2>
+        <p class="type-sub mt-4 text-paper/60">{{ project.description }}</p>
+        <div class="mt-6 flex flex-wrap gap-2">
+          <span v-for="tech in project.stack" :key="tech" class="type-meta border border-line px-2 py-1 text-paper/50">
+            {{ tech }}
+          </span>
+        </div>
+        <div class="mt-auto border-t border-line pt-4">
+          <p class="type-meta text-paper/35">result</p>
+          <p class="type-sub mt-1 text-paper/80">{{ project.metric }}</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="terminal-pane mt-3 flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+      <p class="type-sub max-w-2xl text-paper/60">
+        These are selected projects. More experiments and smaller builds live on GitHub.
+      </p>
+      <NuxtLink class="type-label shrink-0 border border-paper bg-paper px-4 py-3 font-bold text-ink transition-transform hover:translate-x-0.5 hover:translate-y-0.5" to="/contact">
+        start a project ↗
+      </NuxtLink>
+    </div>
+  </section>
 </template>
