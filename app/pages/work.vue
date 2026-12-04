@@ -4,7 +4,7 @@ import { projects } from '~/data/portfolio';
 
 <template>
   <section class="border-b border-line px-5 py-8 sm:px-8 lg:px-12 lg:py-12">
-    <div class="mb-3 flex items-center justify-between text-[9px] uppercase tracking-[.2em] text-paper/35">
+    <div class="mb-3 flex items-center justify-between text-[11px] uppercase tracking-[.2em] text-paper/35">
       <span>session_01 / selected work</span>
       <span>{{ projects.length }} projects · node_026</span>
     </div>
@@ -28,7 +28,7 @@ import { projects } from '~/data/portfolio';
           <span>{{ project.id }}</span>
           <span>{{ project.type }} / {{ project.year }}</span>
         </div>
-        <h2 class="mt-5 text-2xl font-extrabold uppercase tracking-tight">{{ project.name }}</h2>
+        <h2 class="mt-5 text-3xl font-extrabold uppercase tracking-tight">{{ project.name }}</h2>
         <p class="type-sub mt-4 text-paper/60">{{ project.description }}</p>
         <div class="mt-6 flex flex-wrap gap-2">
           <span v-for="tech in project.stack" :key="tech" class="type-meta border border-line px-2 py-1 text-paper/50">

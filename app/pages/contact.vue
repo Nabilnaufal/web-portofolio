@@ -28,7 +28,7 @@ function copyEmail() {
 
 <template>
   <section class="border-b border-line px-5 py-8 sm:px-8 lg:px-12 lg:py-12">
-    <div class="mb-3 flex items-center justify-between text-[9px] uppercase tracking-[.2em] text-paper/35">
+    <div class="mb-3 flex items-center justify-between text-[11px] uppercase tracking-[.2em] text-paper/35">
       <span>session_02 / contact</span>
       <span>channel open · node_026</span>
     </div>

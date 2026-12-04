@@ -31,7 +31,7 @@ const toolkit = ['Go', 'Node.js', 'Laravel', 'Flutter', 'Vue', 'PostgreSQL', 'My
 
 <template>
   <section class="border-b border-line px-5 py-8 sm:px-8 lg:px-12 lg:py-12">
-    <div class="mb-3 flex items-center justify-between text-[9px] uppercase tracking-[.2em] text-paper/35">
+    <div class="mb-3 flex items-center justify-between text-[11px] uppercase tracking-[.2em] text-paper/35">
       <span>session_00 / introduction</span>
       <span>read-only · node_026</span>
     </div>
@@ -90,7 +90,7 @@ const toolkit = ['Go', 'Node.js', 'Laravel', 'Flutter', 'Vue', 'PostgreSQL', 'My
             <p class="type-label text-paper/40">status</p>
             <span class="flex items-center gap-2 type-meta text-paper"><i class="pulse-dot size-1.5 rounded-full bg-paper"></i> online</span>
           </div>
-          <h2 class="mt-4 text-3xl font-extrabold uppercase tracking-tight">Available</h2>
+          <h2 class="mt-4 text-4xl font-extrabold uppercase tracking-tight">Available</h2>
           <p class="type-sub mt-2 text-paper/60">Freelance, collaborations, and interesting problems.</p>
           <div class="type-meta mt-5 space-y-1.5 border-t border-line pt-4 text-paper/40">
             <p>response time / 1–2 days</p>
@@ -103,7 +103,7 @@ const toolkit = ['Go', 'Node.js', 'Laravel', 'Flutter', 'Vue', 'PostgreSQL', 'My
     <div class="mt-3 grid gap-3 md:grid-cols-3">
       <article v-for="(area, index) in focusAreas" :key="area.title" class="terminal-pane reveal-up p-5 sm:p-6">
         <p class="type-meta text-paper/35">0{{ index + 1 }}</p>
-        <h2 class="mt-3 text-lg font-bold uppercase tracking-tight">{{ area.title }}</h2>
+        <h2 class="mt-3 text-xl font-bold uppercase tracking-tight">{{ area.title }}</h2>
         <p class="type-sub mt-3 text-paper/60">{{ area.description }}</p>
         <p class="type-meta mt-5 border-t border-line pt-4 text-paper/45">{{ area.stack }}</p>
       </article>
