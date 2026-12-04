@@ -138,17 +138,18 @@ const gear = [
       </div>
     </div>
 
-    <div class="terminal-pane mt-3 p-5 sm:p-6">
-      <div class="flex items-center justify-between">
-        <p class="type-label text-paper/40">gear i use</p>
-        <span class="type-meta text-paper/30">daily setup</span>
+    <div class="mt-3 grid gap-3 lg:grid-cols-[.8fr_1.2fr]">
+      <div class="terminal-pane reveal-up p-6 sm:p-8">
+        <p class="type-label text-paper/40">03 / gear i use</p>
+        <h2 class="type-title mt-4">Gear</h2>
+        <p class="type-sub mt-4 max-w-xs text-paper/55">The setup I use to write, test, and ship code every day.</p>
       </div>
-      <dl class="mt-4 grid gap-x-10 sm:grid-cols-2">
-        <div v-for="item in gear" :key="item.label" class="flex items-baseline justify-between gap-4 border-b border-line/60 py-3">
-          <dt class="type-meta text-paper/35">{{ item.label }}</dt>
-          <dd class="type-sub text-right text-paper/75">{{ item.value }}</dd>
-        </div>
-      </dl>
+      <div class="terminal-pane reveal-up-delay">
+        <article v-for="item in gear" :key="item.label" class="grid gap-2 border-b border-line p-5 last:border-b-0 sm:grid-cols-[1fr_auto] sm:items-center sm:gap-6 sm:p-6">
+          <h3 class="text-xl font-bold uppercase tracking-tight">{{ item.value }}</h3>
+          <p class="type-meta text-paper/45 sm:text-right">{{ item.label }}</p>
+        </article>
+      </div>
     </div>
 
     <div class="terminal-pane mt-3 flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
