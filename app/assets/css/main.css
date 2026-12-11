@@ -35,7 +35,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
   position: relative;
   width: min(100%, 360px);
   justify-self: end;
-  transform: rotate(1.2deg);
+  transform-style: preserve-3d;
+  transition: transform .4s cubic-bezier(.2, .7, .2, 1), box-shadow .3s ease;
+  will-change: transform;
 }
 .hero-portrait::before {
   content: '';
@@ -44,6 +46,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
   z-index: -1;
   background-image: repeating-linear-gradient(122deg, rgba(38, 38, 34, .32) 0 1px, transparent 1px 5px);
   opacity: .65;
+  transform: translate3d(var(--card-shadow-x, 0px), var(--card-shadow-y, 0px), -12px);
+  transition: transform .24s cubic-bezier(.2, .7, .2, 1);
 }
 .hero-portrait::after {
   content: '';
@@ -62,13 +66,16 @@ button, a { -webkit-tap-highlight-color: transparent; }
   object-position: center 18%;
   background: #fbfaf6;
   filter: grayscale(1) contrast(.95);
+  transform: translateZ(22px);
+  transition: transform .4s cubic-bezier(.2, .7, .2, 1), filter .3s ease;
 }
 .hero-portrait figcaption {
   position: absolute;
   right: .25rem;
   bottom: -2rem;
   font-size: 1.25rem;
-  transform: rotate(-5deg);
+  transform: translateZ(30px) rotate(-5deg);
+  transition: transform .4s cubic-bezier(.2, .7, .2, 1);
 }
 @media (min-width: 1024px) {
   .hero-copy, .hero-actions { grid-column: 1; }
