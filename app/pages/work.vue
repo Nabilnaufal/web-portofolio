@@ -52,7 +52,7 @@ async function toggle(project) {
       <div class="max-w-2xl">
         <h1 class="type-title">Selected work.</h1>
         <p class="type-body mt-4 max-w-xl text-ink/70">
-          A small collection of backend, mobile, and tooling projects. Each panel opens the actual
+          A small collection of full-stack web, mobile, and tooling projects. Each panel opens the actual
           README from its GitHub repository.
         </p>
       </div>

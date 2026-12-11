@@ -167,6 +167,34 @@ button, a { -webkit-tap-highlight-color: transparent; }
   font-size: .75rem;
   color: #3a3934;
 }
+.announce-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .7rem;
+  padding: .42rem .85rem .42rem .45rem;
+  border: 1.4px solid rgba(38, 38, 34, .65);
+  border-radius: 999px 22px 999px 18px / 20px 999px 18px 999px;
+  background: #fbfaf6;
+  color: #262622;
+  font-size: .9rem;
+  font-weight: 500;
+  filter: url(#pencil-rough);
+}
+.announce-new {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 3.2rem;
+  padding: .1rem .55rem;
+  border: 1.5px solid #185c3d;
+  border-radius: 999px 20px 999px 18px / 18px 999px 20px 999px;
+  color: #185c3d;
+  font-family: 'Caveat', cursive;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1;
+  transform: rotate(-4deg);
+}
 
 .reveal {
   opacity: 0;

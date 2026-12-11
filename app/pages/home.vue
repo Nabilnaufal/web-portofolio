@@ -1,15 +1,15 @@
 <script setup>
 const details = [
-  { label: 'Role', value: 'Backend & mobile developer' },
+  { label: 'Role', value: 'Full-stack web & mobile developer' },
   { label: 'Location', value: 'Medan, Indonesia / UTC+7' },
   { label: 'Status', value: 'Open to freelance work' },
 ];
 
 const skills = [
   {
-    title: 'Backend systems',
-    description: 'APIs, authentication, queues, and data models built to stay reliable as they grow.',
-    stack: 'Go · Node.js · Laravel',
+    title: 'Full-stack web',
+    description: 'Interfaces, APIs, authentication, and data models that work together as one product.',
+    stack: 'Vue · Node.js · Laravel',
   },
   {
     title: 'Mobile apps',
@@ -17,8 +17,8 @@ const skills = [
     stack: 'Flutter · Firebase',
   },
   {
-    title: 'Data & storage',
-    description: 'Schemas, queries, and caching that keep products fast and easy to reason about.',
+    title: 'Data & infrastructure',
+    description: 'Schemas, queries, and caching that keep web and mobile products fast and easy to reason about.',
     stack: 'PostgreSQL · MySQL · Redis',
   },
 ];
@@ -39,21 +39,23 @@ const gear = [
 
 <template>
   <section class="mx-auto w-full max-w-[1416px] px-5 pb-20 pt-12 sm:px-8 lg:pt-16">
-    <div class="tag" v-reveal>
-      <span class="size-1.5 rounded-full bg-green" aria-hidden="true"></span>
-      available for freelance work
+    <div class="announce-pill" v-reveal>
+      <span class="announce-new">new</span>
+      <span>full-stack web &amp; mobile developer</span>
+      <span aria-hidden="true">→</span>
     </div>
 
     <div class="mt-7 grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
       <div>
         <h1 class="type-master hero-title max-w-4xl" v-reveal="80" v-hatch>
-          <span class="hatch" data-shadow="Backend systems">Backend systems</span><br />
+          <span class="hatch" data-shadow="Full-stack web apps">Full-stack web apps</span><br />
           <span class="hatch" data-shadow="and mobile apps,">and <span class="scribble">mobile apps</span>,</span><br />
           <span class="hatch" data-shadow="built to last.">built to last.</span>
         </h1>
         <p class="type-body mt-6 max-w-xl text-ink/75">
-          I'm Naufal Nabil, a developer based in Medan. I build APIs, mobile apps, and the data
-          layers behind them — with a focus on software that stays simple, useful, and easy to maintain.
+          I'm Naufal Nabil, a full-stack web and mobile developer based in Medan. I build complete
+          products from interface to API and data layer — with a focus on software that stays simple,
+          useful, and easy to maintain.
         </p>
       </div>
       <div class="flex flex-wrap gap-3">
