@@ -41,8 +41,8 @@ const gear = [
   <section class="mx-auto w-full max-w-[1416px] px-5 pb-20 pt-12 sm:px-8 lg:pt-16">
     <p class="type-hand text-xl text-green" v-reveal>— My resume</p>
 
-    <div class="mt-7 grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
-      <div>
+    <div class="hero-grid mt-7 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(260px,360px)] lg:items-center">
+      <div class="hero-copy">
         <h1 class="type-master hero-title max-w-4xl" v-reveal="80" v-hatch>
           <span class="hatch" data-shadow="Fullstack website">Fullstack <span class="scribble">website</span></span><br />
           <span class="hatch" data-shadow="& Mobile Apps,">&amp; <span class="scribble">Mobile Apps</span>,</span><br />
@@ -54,10 +54,14 @@ const gear = [
           useful, and easy to maintain.
         </p>
       </div>
-      <div class="flex flex-wrap gap-3">
+      <div class="hero-actions flex flex-wrap gap-3">
         <NuxtLink class="btn btn-dark" to="/work">View work ↗</NuxtLink>
         <NuxtLink class="btn btn-outline" to="/contact">Get in touch</NuxtLink>
       </div>
+      <figure class="hero-portrait" v-reveal="140" v-tilt="3">
+        <img src="~/assets/images/graphite-selfie.webp" alt="Naufal Nabil graphite portrait" />
+        <figcaption class="type-hand text-green">— that's me</figcaption>
+      </figure>
     </div>
 
     <div class="mt-12 grid gap-6 border-t border-line pt-8 sm:grid-cols-3" v-reveal>
