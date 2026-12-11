@@ -58,7 +58,7 @@ const gear = [
         <NuxtLink class="btn btn-dark" to="/work">View work ↗</NuxtLink>
         <NuxtLink class="btn btn-outline" to="/contact">Get in touch</NuxtLink>
       </div>
-      <figure class="hero-portrait" v-reveal="140" v-tilt="6">
+      <figure class="hero-portrait" v-reveal="140" v-tilt="9">
         <img src="~/assets/images/graphite-selfie.webp" alt="Naufal Nabil graphite portrait" />
         <img class="hero-portrait-color" src="~/assets/images/retro-self-portrait.png" alt="" aria-hidden="true" />
         <figcaption class="type-hand text-green">— that's me</figcaption>

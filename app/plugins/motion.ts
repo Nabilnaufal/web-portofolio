@@ -104,7 +104,7 @@ export default defineNuxtPlugin((nuxtApp) => {
         el.style.setProperty('--spot-y', `${((y + 0.5) * 100).toFixed(1)}%`);
         el.style.setProperty('--card-shadow-x', `${(-x * 14).toFixed(1)}px`);
         el.style.setProperty('--card-shadow-y', `${(-y * 10).toFixed(1)}px`);
-        el.style.transform = `perspective(900px) rotateX(${(-y * max).toFixed(2)}deg) rotateY(${(x * max).toFixed(2)}deg) translateY(-2px)`;
+        el.style.transform = `perspective(700px) rotateX(${(-y * max).toFixed(2)}deg) rotateY(${(x * max).toFixed(2)}deg) translateZ(10px) translateY(-5px)`;
         pending = null;
       }
 

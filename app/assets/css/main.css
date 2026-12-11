@@ -36,9 +36,11 @@ button, a { -webkit-tap-highlight-color: transparent; }
   width: min(100%, 360px);
   justify-self: end;
   transform-style: preserve-3d;
+  transform-origin: center center;
   transition: transform .4s cubic-bezier(.2, .7, .2, 1), box-shadow .3s ease;
   will-change: transform;
   perspective: 900px;
+  box-shadow: 3px 5px 0 rgba(38, 38, 34, .08);
 }
 .hero-portrait::before {
   content: '';
@@ -86,7 +88,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 }
 .hero-portrait:hover .hero-portrait-color {
   opacity: 1;
-  clip-path: circle(23% at var(--spot-x, 50%) var(--spot-y, 50%));
+  clip-path: circle(14% at var(--spot-x, 50%) var(--spot-y, 50%));
 }
 .hero-portrait:hover img:first-child {
   transform: translateZ(20px) scale(1.025);
