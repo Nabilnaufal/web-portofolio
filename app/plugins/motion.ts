@@ -96,7 +96,6 @@ export default defineNuxtPlugin((nuxtApp) => {
 
       const max = Number(binding.value) || 4;
       let frame = 0;
-      let active = false;
       let targetX = 0;
       let targetY = 0;
       let currentX = 0;
@@ -105,30 +104,27 @@ export default defineNuxtPlugin((nuxtApp) => {
 
       function apply() {
         frame = 0;
-        currentX += (targetX - currentX) * 0.14;
-        currentY += (targetY - currentY) * 0.14;
+        currentX += (targetX - currentX) * 0.16;
+        currentY += (targetY - currentY) * 0.16;
         const x = currentX;
         const y = currentY;
         el.style.setProperty('--spot-x', `${((x + 0.5) * 100).toFixed(1)}%`);
         el.style.setProperty('--spot-y', `${((y + 0.5) * 100).toFixed(1)}%`);
-        el.style.setProperty('--card-shadow-x', `${(-x * 14).toFixed(1)}px`);
-        el.style.setProperty('--card-shadow-y', `${(-y * 10).toFixed(1)}px`);
-        el.style.transform = `perspective(700px) rotateX(${(-y * max).toFixed(2)}deg) rotateY(${(x * max).toFixed(2)}deg) translateZ(10px) translateY(-5px)`;
-        if (active || Math.abs(currentX) > 0.001 || Math.abs(currentY) > 0.001) {
-          frame = requestAnimationFrame(apply);
-        }
+        el.style.setProperty('--card-shadow-x', `${(-x * 26).toFixed(1)}px`);
+        el.style.setProperty('--card-shadow-y', `${(-y * 20).toFixed(1)}px`);
+        el.style.transform = `perspective(800px) rotateX(${(-y * max).toFixed(2)}deg) rotateY(${(x * max).toFixed(2)}deg) translateY(-8px) scale(1.015)`;
+        const settled = Math.abs(targetX - currentX) < 0.001 && Math.abs(targetY - currentY) < 0.001;
+        if (!settled) frame = requestAnimationFrame(apply);
       }
 
       function onMove(event: PointerEvent) {
         const rect = el.getBoundingClientRect();
         targetX = (event.clientX - rect.left) / rect.width - 0.5;
         targetY = (event.clientY - rect.top) / rect.height - 0.5;
-        active = true;
         frame ||= requestAnimationFrame(apply);
       }
 
       function reset() {
-        active = false;
         targetX = 0;
         targetY = 0;
         frame ||= requestAnimationFrame(apply);
