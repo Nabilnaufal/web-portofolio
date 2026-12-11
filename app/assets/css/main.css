@@ -37,7 +37,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   justify-self: end;
   transform-style: preserve-3d;
   transform-origin: center center;
-  transition: transform .4s cubic-bezier(.2, .7, .2, 1), box-shadow .3s ease;
+  transition: box-shadow .3s ease;
   will-change: transform;
   perspective: 900px;
   box-shadow: 3px 5px 0 rgba(38, 38, 34, .08);
@@ -70,7 +70,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   background: #fbfaf6;
   filter: grayscale(1) contrast(.95);
   transform: translateZ(22px);
-  transition: transform .4s cubic-bezier(.2, .7, .2, 1), filter .3s ease;
+  transition: filter .3s ease;
 }
 .hero-portrait .hero-portrait-color {
   position: absolute;
@@ -84,7 +84,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   filter: saturate(1.05) contrast(1.04);
   clip-path: circle(0% at var(--spot-x, 50%) var(--spot-y, 50%));
   transform: translateZ(38px) scale(1.015);
-  transition: clip-path .22s ease-out, opacity .22s ease-out, transform .4s cubic-bezier(.2, .7, .2, 1);
+  transition: clip-path .22s ease-out, opacity .22s ease-out;
 }
 .hero-portrait:hover .hero-portrait-color {
   opacity: 1;
@@ -100,7 +100,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   bottom: -2rem;
   font-size: 1.25rem;
   transform: translateZ(30px) rotate(-5deg);
-  transition: transform .4s cubic-bezier(.2, .7, .2, 1);
+  transition: transform .2s ease-out;
 }
 @media (min-width: 1024px) {
   .hero-copy, .hero-actions { grid-column: 1; }
