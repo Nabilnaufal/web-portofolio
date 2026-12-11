@@ -82,20 +82,21 @@ button, a { -webkit-tap-highlight-color: transparent; }
 }
 .sheet-card.is-open::after { border-color: rgba(24, 92, 61, .7); }
 
-.hatch { position: relative; isolation: isolate; width: fit-content; }
+.hatch { position: relative; display: inline-block; isolation: isolate; }
 .hatch::before {
   content: '';
   position: absolute;
   z-index: -1;
-  left: 0;
-  right: 0;
-  bottom: -.03em;
-  height: .18em;
-  transform: rotate(-.4deg);
-  background-image: repeating-linear-gradient(48deg, rgba(38, 38, 34, .55) 0 1px, transparent 1px 4px);
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
-  opacity: .85;
+  inset: .15em auto auto .06em;
+  content: attr(data-shadow);
+  color: transparent;
+  white-space: nowrap;
+  background-image: repeating-linear-gradient(118deg, rgba(38, 38, 34, .6) 0 1px, transparent 1px 5px);
+  background-size: 100% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  opacity: .66;
   pointer-events: none;
 }
 
