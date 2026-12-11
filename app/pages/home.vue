@@ -39,11 +39,7 @@ const gear = [
 
 <template>
   <section class="mx-auto w-full max-w-[1416px] px-5 pb-20 pt-12 sm:px-8 lg:pt-16">
-    <div class="announce-pill" v-reveal>
-      <span class="announce-new">new</span>
-      <span>full-stack web &amp; mobile developer</span>
-      <span aria-hidden="true">→</span>
-    </div>
+    <p class="type-hand text-xl text-green" v-reveal>— Full-stack web &amp; mobile developer</p>
 
     <div class="mt-7 grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
       <div>
