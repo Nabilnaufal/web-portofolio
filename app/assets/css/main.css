@@ -38,6 +38,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   transform-style: preserve-3d;
   transition: transform .4s cubic-bezier(.2, .7, .2, 1), box-shadow .3s ease;
   will-change: transform;
+  perspective: 900px;
 }
 .hero-portrait::before {
   content: '';
@@ -68,6 +69,28 @@ button, a { -webkit-tap-highlight-color: transparent; }
   filter: grayscale(1) contrast(.95);
   transform: translateZ(22px);
   transition: transform .4s cubic-bezier(.2, .7, .2, 1), filter .3s ease;
+}
+.hero-portrait .hero-portrait-color {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  height: 100%;
+  margin: 0;
+  object-fit: cover;
+  object-position: center 18%;
+  opacity: 0;
+  filter: saturate(1.05) contrast(1.04);
+  clip-path: circle(0% at var(--spot-x, 50%) var(--spot-y, 50%));
+  transform: translateZ(38px) scale(1.015);
+  transition: clip-path .22s ease-out, opacity .22s ease-out, transform .4s cubic-bezier(.2, .7, .2, 1);
+}
+.hero-portrait:hover .hero-portrait-color {
+  opacity: 1;
+  clip-path: circle(23% at var(--spot-x, 50%) var(--spot-y, 50%));
+}
+.hero-portrait:hover img:first-child {
+  transform: translateZ(20px) scale(1.025);
+  filter: grayscale(1) contrast(1.05);
 }
 .hero-portrait figcaption {
   position: absolute;
