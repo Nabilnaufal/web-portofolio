@@ -51,13 +51,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   transition: background-color .2s ease, color .2s ease, transform .2s ease, box-shadow .2s ease;
 }
 .btn::after {
-  content: '';
-  position: absolute;
-  inset: -3px -4px -3px -3px;
-  border: 1.4px solid #262622;
-  border-radius: inherit;
-  filter: url(#pencil-rough);
-  pointer-events: none;
+  content: none;
 }
 .btn:hover { transform: translate(-1px, -2px) rotate(-.4deg); box-shadow: 3px 4px 0 rgba(38, 38, 34, .2); }
 .btn-dark { background: #262622; color: #fbfaf6; box-shadow: 2px 3px 0 rgba(38, 38, 34, .18); }
@@ -68,9 +62,25 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .sketch-border { border-radius: 4px; }
 .sheet-card {
   position: relative;
-  background: #fbfaf6;
+  isolation: isolate;
+  background: #edf4ef;
   border-radius: 5px;
-  box-shadow: 2px 2px 0 rgba(38, 38, 34, .05);
+  box-shadow: 2px 2px 0 rgba(38, 38, 34, .04);
+}
+.sheet-card::before {
+  content: '';
+  position: absolute;
+  inset: 9px -10px -10px 9px;
+  z-index: -1;
+  border-radius: 6px;
+  background-image:
+    repeating-linear-gradient(122deg, rgba(38, 38, 34, .34) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(32deg, rgba(38, 38, 34, .34) 0 1px, transparent 1px 5px);
+  background-size: 10px 100%, 100% 10px;
+  background-position: right top, left bottom;
+  background-repeat: no-repeat;
+  opacity: .65;
+  pointer-events: none;
 }
 .sheet-card::after {
   content: '';
@@ -82,6 +92,16 @@ button, a { -webkit-tap-highlight-color: transparent; }
   pointer-events: none;
 }
 .sheet-card.is-open::after { border-color: rgba(24, 92, 61, .7); }
+
+.brand-mark {
+  width: 1.8rem;
+  height: 1.8rem;
+  fill: none;
+  stroke: #262622;
+  stroke-width: 2.8;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
 
 .hatch { position: relative; display: inline-block; isolation: isolate; }
 .hatch::before {

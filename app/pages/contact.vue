@@ -54,7 +54,7 @@ function copyEmail() {
         </div>
       </div>
 
-      <div class="sheet-card overflow-hidden" v-tilt="4">
+      <div class="sheet-card" v-tilt="4">
         <a
           v-for="channel in channels"
           :key="channel.label"

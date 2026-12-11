@@ -17,12 +17,14 @@ const navItems = [
 
     <header class="sticky top-0 z-30 bg-paper/90 backdrop-blur">
       <div class="sketch-rule mx-auto flex w-full max-w-[1120px] items-center justify-between gap-6 px-5 py-4 sm:px-8">
-        <NuxtLink class="flex items-center gap-2 text-[15px] font-semibold tracking-tight" to="/home">
-          <span class="size-2 rounded-full bg-green" aria-hidden="true"></span>
+        <NuxtLink class="brand flex items-center gap-3 text-[15px] font-semibold tracking-tight" to="/home">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M4 25V7l12 8v10L4 17M16 15V5l12 8v14L16 19" />
+          </svg>
           naufal nabil
         </NuxtLink>
-        <div class="flex items-center gap-5">
-          <nav class="flex items-center gap-5 text-sm">
+        <div class="flex items-center gap-8">
+          <nav class="flex items-center gap-7 text-sm">
             <NuxtLink
               v-for="item in navItems"
               :key="item.id"

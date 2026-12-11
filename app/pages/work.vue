@@ -65,7 +65,7 @@ async function toggle(project) {
       <article
         v-for="project in projects"
         :key="project.repo"
-        class="sheet-card overflow-hidden transition-colors"
+        class="sheet-card transition-colors"
         :class="expanded === project.repo ? 'is-open' : ''"
         v-tilt="3"
       >
