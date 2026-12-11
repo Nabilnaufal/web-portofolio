@@ -19,9 +19,7 @@ const navItems = [
     <header class="relative z-30 bg-transparent">
       <div class="sketch-rule mx-auto flex w-full max-w-[1416px] items-center justify-between gap-6 px-5 py-4 sm:px-8">
         <NuxtLink class="brand flex items-center gap-3 text-[15px] font-semibold tracking-tight" to="/home">
-          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
-            <path d="M4 25V7l12 8v10L4 17M16 15V5l12 8v14L16 19" />
-          </svg>
+          <img class="brand-mark" src="/n-logo.png" alt="" aria-hidden="true" />
           naufal nabil
         </NuxtLink>
         <div class="flex items-center gap-8">

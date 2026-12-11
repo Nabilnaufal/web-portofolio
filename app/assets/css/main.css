@@ -179,11 +179,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .brand-mark {
   width: 1.8rem;
   height: 1.8rem;
-  fill: none;
-  stroke: #262622;
-  stroke-width: 2.8;
-  stroke-linecap: square;
-  stroke-linejoin: miter;
+  object-fit: contain;
 }
 .github-mark { width: 1rem; height: 1rem; flex: 0 0 auto; }
 
