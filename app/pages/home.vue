@@ -38,7 +38,7 @@ const gear = [
 </script>
 
 <template>
-  <section class="mx-auto w-full max-w-[1120px] px-5 pb-20 pt-12 sm:px-8 lg:pt-16">
+  <section class="mx-auto w-full max-w-[1416px] px-5 pb-20 pt-12 sm:px-8 lg:pt-16">
     <div class="tag" v-reveal>
       <span class="size-1.5 rounded-full bg-green" aria-hidden="true"></span>
       available for freelance work

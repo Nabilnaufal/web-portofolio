@@ -46,20 +46,14 @@ button, a { -webkit-tap-highlight-color: transparent; }
   padding: .95rem 1.45rem;
   border: 0;
   border-radius: 5px 8px 4px 7px / 7px 4px 8px 5px;
+  clip-path: polygon(1% 7%, 14% 4%, 29% 6%, 47% 3%, 68% 5%, 98% 2%, 99% 28%, 97% 52%, 99% 94%, 76% 97%, 52% 95%, 31% 98%, 3% 95%, 2% 68%, 4% 42%);
   font-size: 1rem;
   font-weight: 600;
   line-height: 1;
   transition: background-color .2s ease, color .2s ease, transform .2s ease, box-shadow .2s ease;
 }
 .btn::after {
-  content: '';
-  position: absolute;
-  inset: -2px;
-  z-index: -1;
-  background: var(--button-edge, #262622);
-  border-radius: inherit;
-  filter: url(#pencil-rough);
-  pointer-events: none;
+  content: none;
 }
 .btn:hover { transform: translate(-1px, -2px) rotate(-.4deg); box-shadow: 3px 4px 0 rgba(38, 38, 34, .2); }
 .btn-dark { --button-edge: #262622; background: #262622; color: #fbfaf6; box-shadow: 2px 3px 0 rgba(38, 38, 34, .18); }
@@ -140,11 +134,21 @@ button, a { -webkit-tap-highlight-color: transparent; }
 }
 
 .sketch-rule {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 8' preserveAspectRatio='none'%3E%3Cpath d='M3 5.2C120 2.2 240 6.8 380 4.4s300-2.4 430 .8 260 1 384-1.8' fill='none' stroke='%233a3934' stroke-opacity='.55' stroke-width='1.3' stroke-linecap='round'/%3E%3Cpath d='M60 6.2C220 4.4 420 6.6 620 5.4s360-.6 520-.8' fill='none' stroke='%233a3934' stroke-opacity='.22' stroke-width='.7' stroke-linecap='round'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: bottom center;
-  background-size: 100% 8px;
+  position: relative;
   padding-bottom: 1.2rem;
+}
+.sketch-rule::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: .45rem;
+  left: 0;
+  height: 7px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 8' preserveAspectRatio='none'%3E%3Cpath d='M3 5.2C120 2.2 240 6.8 380 4.4s300-2.4 430 .8 260 1 384-1.8' fill='none' stroke='%233a3934' stroke-opacity='.62' stroke-width='1.3' stroke-linecap='round'/%3E%3Cpath d='M60 6.2C220 4.4 420 6.6 620 5.4s360-.6 520-.8' fill='none' stroke='%233a3934' stroke-opacity='.3' stroke-width='.7' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  filter: url(#pencil-rough);
+  pointer-events: none;
 }
 
 .tag {

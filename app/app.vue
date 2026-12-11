@@ -16,7 +16,7 @@ const navItems = [
     </svg>
 
     <header class="relative z-30 bg-transparent">
-      <div class="sketch-rule mx-auto flex w-full max-w-[1120px] items-center justify-between gap-6 px-5 py-4 sm:px-8">
+      <div class="sketch-rule mx-auto flex w-full max-w-[1416px] items-center justify-between gap-6 px-5 py-4 sm:px-8">
         <NuxtLink class="brand flex items-center gap-3 text-[15px] font-semibold tracking-tight" to="/home">
           <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
             <path d="M4 25V7l12 8v10L4 17M16 15V5l12 8v14L16 19" />
@@ -44,7 +44,7 @@ const navItems = [
     <NuxtPage :transition="{ name: 'page', mode: 'out-in' }" />
 
     <footer class="mt-auto border-t border-line">
-      <div class="mx-auto flex w-full max-w-[1120px] flex-col gap-4 px-5 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+      <div class="mx-auto flex w-full max-w-[1416px] flex-col gap-4 px-5 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-8">
         <p class="type-hand text-xl text-green">built with intention, 2026</p>
         <div class="type-mono flex flex-wrap items-center gap-x-5 gap-y-2 text-muted">
           <a class="hover:text-green" href="mailto:hello@naufalnabil.dev">hello@naufalnabil.dev</a>

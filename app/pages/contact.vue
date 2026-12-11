@@ -27,7 +27,7 @@ function copyEmail() {
 </script>
 
 <template>
-  <section class="mx-auto w-full max-w-[1120px] px-5 pb-20 pt-12 sm:px-8 lg:pt-16">
+  <section class="mx-auto w-full max-w-[1416px] px-5 pb-20 pt-12 sm:px-8 lg:pt-16">
     <p class="type-hand text-xl text-green">— Contact</p>
     <h1 class="type-title mt-3 max-w-3xl" v-reveal>Let's build something useful.</h1>
     <p class="type-body mt-4 max-w-xl text-ink/70" v-reveal="80">

@@ -46,7 +46,7 @@ async function toggle(project) {
 </script>
 
 <template>
-  <section class="mx-auto w-full max-w-[1120px] px-5 pb-20 pt-12 sm:px-8 lg:pt-16">
+  <section class="mx-auto w-full max-w-[1416px] px-5 pb-20 pt-12 sm:px-8 lg:pt-16">
     <p class="type-hand text-xl text-green">— Work</p>
     <div class="mt-3 flex flex-col justify-between gap-4 sm:flex-row sm:items-end" v-reveal>
       <div class="max-w-2xl">
