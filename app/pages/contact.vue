@@ -27,66 +27,63 @@ function copyEmail() {
 </script>
 
 <template>
-  <section class="border-b border-line px-5 py-8 sm:px-8 lg:px-12 lg:py-12">
-    <div class="mb-3 flex items-center justify-between text-[11px] uppercase tracking-[.2em] text-paper/35">
-      <span>session_02 / contact</span>
-      <span>channel open · node_026</span>
-    </div>
+  <section class="mx-auto w-full max-w-[1120px] px-5 pb-20 pt-12 sm:px-8 lg:pt-16">
+    <p class="type-hand text-xl text-green">— Contact</p>
+    <h1 class="type-title mt-3 max-w-3xl">Let's build something useful.</h1>
+    <p class="type-body mt-4 max-w-xl text-ink/70">
+      Have a product idea, a system that needs fixing, or a mobile app ready to ship? Send a short
+      note about the problem and the context. I will reply with a clear next step.
+    </p>
 
-    <div class="grid gap-3 lg:grid-cols-[1.1fr_.9fr]">
-      <div class="terminal-pane p-6 sm:p-10">
-        <p class="type-label text-paper/40">03 / contact</p>
-        <h1 class="type-title mt-4">Let's build something useful.</h1>
-        <p class="type-body mt-6 max-w-xl text-paper/60">
-          Have a product idea, a system that needs fixing, or a mobile app ready to ship? Send a short
-          note about the problem and the context. I will reply with a clear next step.
-        </p>
-
-        <div class="mt-8">
-          <p class="type-meta text-paper/35">email</p>
-          <button
-            class="type-label group mt-2 flex items-center gap-3 border border-paper px-4 py-3 text-paper transition-colors hover:bg-paper hover:text-ink"
-            @click="copyEmail"
-          >
-            {{ email }}
-            <span class="text-paper/40 group-hover:text-ink/50">{{ copied ? '[ copied ]' : '[ copy ]' }}</span>
-          </button>
-        </div>
-
+    <div class="mt-10 grid gap-5 lg:grid-cols-[1fr_1fr]">
+      <div class="sheet-card p-6 sm:p-8">
+        <p class="type-hand text-xl text-green">Email</p>
+        <button class="btn btn-dark mt-3" @click="copyEmail">
+          {{ email }}
+          <span class="text-paper/60">{{ copied ? '· copied' : '· copy' }}</span>
+        </button>
         <div class="mt-8 grid gap-5 border-t border-line pt-6 sm:grid-cols-2">
           <div>
-            <p class="type-meta text-paper/35">availability</p>
-            <p class="type-sub mt-2 text-paper/70">Open to freelance work and collaborations.</p>
+            <p class="type-hand text-xl text-green">Availability</p>
+            <p class="type-sub mt-1 text-ink/70">Open to freelance work and collaborations.</p>
           </div>
           <div>
-            <p class="type-meta text-paper/35">response</p>
-            <p class="type-sub mt-2 text-paper/70">Usually within one or two days.</p>
+            <p class="type-hand text-xl text-green">Response</p>
+            <p class="type-sub mt-1 text-ink/70">Usually within one or two days.</p>
           </div>
         </div>
       </div>
 
-      <div class="terminal-pane">
-        <div class="terminal-bar"><span>other_channels</span><span>02</span></div>
+      <div class="sheet-card overflow-hidden">
         <a
           v-for="channel in channels"
           :key="channel.label"
           :href="channel.href"
           target="_blank"
           rel="noreferrer"
-          class="group flex items-center justify-between gap-4 border-b border-line p-5 transition-colors last:border-b-0 hover:bg-paper hover:text-ink sm:p-6"
+          class="block border-b border-line p-5 transition-colors hover:bg-paper sm:p-6"
         >
-          <span>
-            <span class="type-meta block text-paper/35 group-hover:text-ink/50">{{ channel.label }}</span>
-            <span class="type-sub mt-1 block">{{ channel.value }}</span>
-            <span class="type-meta mt-2 block text-paper/40 group-hover:text-ink/50">{{ channel.note }}</span>
-          </span>
-          <span class="type-label shrink-0 text-paper/50 group-hover:text-ink">↗</span>
+          <div class="flex items-center justify-between gap-4">
+            <div>
+              <p class="type-hand text-xl text-green">{{ channel.label }}</p>
+              <p class="mt-1 text-sm font-medium">{{ channel.value }}</p>
+              <p class="type-mono mt-1 text-muted">{{ channel.note }}</p>
+            </div>
+            <span class="text-lg text-muted" aria-hidden="true">↗</span>
+          </div>
         </a>
         <div class="p-5 sm:p-6">
-          <p class="type-meta text-paper/35">location</p>
-          <p class="type-sub mt-1 text-paper/70">Medan, Indonesia / UTC+7</p>
+          <p class="type-hand text-xl text-green">Location</p>
+          <p class="type-sub mt-1 text-ink/70">Medan, Indonesia / UTC+7</p>
         </div>
       </div>
     </div>
+
+    <section class="mt-20 flex flex-col gap-5 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
+      <p class="type-body max-w-xl text-ink/70">
+        Not sure where to start? Tell me the problem, and we can figure out the shape of it together.
+      </p>
+      <a class="btn btn-outline shrink-0" href="mailto:hello@naufalnabil.dev">Send an email ↗</a>
+    </section>
   </section>
 </template>
