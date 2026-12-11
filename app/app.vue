@@ -8,8 +8,15 @@ const navItems = [
 
 <template>
   <div class="flex min-h-screen flex-col">
-    <header class="sticky top-0 z-30 border-b border-line bg-paper/90 backdrop-blur">
-      <div class="mx-auto flex w-full max-w-[1120px] items-center justify-between gap-6 px-5 py-4 sm:px-8">
+    <svg class="pointer-events-none absolute size-0" aria-hidden="true" focusable="false">
+      <filter id="pencil-rough" x="-8%" y="-8%" width="116%" height="116%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </svg>
+
+    <header class="sticky top-0 z-30 bg-paper/90 backdrop-blur">
+      <div class="sketch-rule mx-auto flex w-full max-w-[1120px] items-center justify-between gap-6 px-5 py-4 sm:px-8">
         <NuxtLink class="flex items-center gap-2 text-[15px] font-semibold tracking-tight" to="/home">
           <span class="size-2 rounded-full bg-green" aria-hidden="true"></span>
           naufal nabil

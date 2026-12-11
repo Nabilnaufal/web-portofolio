@@ -48,7 +48,7 @@ const gear = [
       <div>
         <h1 class="type-master max-w-4xl" v-reveal="80">
           <span class="hatch">Backend systems</span><br />
-          <span class="hatch">and mobile apps,</span><br />
+          <span class="hatch">and <span class="scribble">mobile apps</span>,</span><br />
           <span class="hatch">built to last.</span>
         </h1>
         <p class="type-body mt-6 max-w-xl text-ink/75">
