@@ -33,7 +33,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .type-title { font-family: 'Inter', sans-serif; font-size: clamp(2.25rem, 5vw, 3.75rem); font-weight: 700; line-height: 1.02; letter-spacing: -.035em; }
 .type-body { font-size: 1.0625rem; line-height: 1.7; }
 .type-sub { font-size: .9375rem; line-height: 1.65; }
-.type-hand { font-family: 'Caveat', 'Segoe Print', cursive; font-size: 1.5rem; font-weight: 600; line-height: 1.2; letter-spacing: 0; }
+.type-hand { font-family: 'Caveat', 'Segoe Print', cursive; font-size: 1.5rem; font-weight: 600; line-height: 1.2; letter-spacing: 0; color: #185c3d; }
 .type-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .6875rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
 
 .btn {
@@ -131,11 +131,12 @@ button, a { -webkit-tap-highlight-color: transparent; }
 }
 
 .scribble {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M4 8C44 3.5 96 2.5 148 5.4s38 1.9 48 1' fill='none' stroke='%23185c3d' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 16' preserveAspectRatio='none'%3E%3Cpath d='M4 8C44 3.5 96 2.5 148 5.4s38 1.9 48 1' fill='none' stroke='%23185c3d' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M18 13c46-3 98-2 178-.5' fill='none' stroke='%23185c3d' stroke-opacity='.7' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: 50% 96%;
-  background-size: 100% .34rem;
+  background-size: 100% .52rem;
   padding-bottom: .05em;
+  color: #262622;
 }
 
 .sketch-rule {

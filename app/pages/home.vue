@@ -39,12 +39,12 @@ const gear = [
 
 <template>
   <section class="mx-auto w-full max-w-[1416px] px-5 pb-20 pt-12 sm:px-8 lg:pt-16">
-    <p class="type-hand text-xl text-green" v-reveal>— Full-stack web &amp; mobile developer</p>
+    <p class="type-hand text-xl text-green" v-reveal>— My resume</p>
 
     <div class="mt-7 grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
       <div>
         <h1 class="type-master hero-title max-w-4xl" v-reveal="80" v-hatch>
-          <span class="hatch" data-shadow="Full-stack web apps">Full-stack web apps</span><br />
+          <span class="hatch" data-shadow="Full-stack web apps">Full-stack <span class="scribble">web apps</span></span><br />
           <span class="hatch" data-shadow="and mobile apps,">and <span class="scribble">mobile apps</span>,</span><br />
           <span class="hatch" data-shadow="built to last.">built to last.</span>
         </h1>
