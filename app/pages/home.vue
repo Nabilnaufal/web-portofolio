@@ -46,7 +46,7 @@ const gear = [
 
     <div class="mt-7 grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
       <div>
-        <h1 class="type-master max-w-4xl" v-reveal="80">
+        <h1 class="type-master hero-title max-w-4xl" v-reveal="80" v-hatch>
           <span class="hatch" data-shadow="Backend systems">Backend systems</span><br />
           <span class="hatch" data-shadow="and mobile apps,">and <span class="scribble">mobile apps</span>,</span><br />
           <span class="hatch" data-shadow="built to last.">built to last.</span>

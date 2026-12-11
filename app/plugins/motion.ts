@@ -1,5 +1,7 @@
 export default defineNuxtPlugin((nuxtApp) => {
-  const cleanups = new WeakMap<HTMLElement, () => void>();
+  const revealCleanups = new WeakMap<HTMLElement, () => void>();
+  const hatchCleanups = new WeakMap<HTMLElement, () => void>();
+  const tiltCleanups = new WeakMap<HTMLElement, () => void>();
 
   nuxtApp.vueApp.directive('reveal', {
     getSSRProps: () => ({}),
@@ -27,11 +29,57 @@ export default defineNuxtPlugin((nuxtApp) => {
         { threshold: 0.12, rootMargin: '0px 0px -8% 0px' },
       );
       observer.observe(el);
-      cleanups.set(el, () => observer.disconnect());
+      revealCleanups.set(el, () => observer.disconnect());
     },
     unmounted(el: HTMLElement) {
-      cleanups.get(el)?.();
-      cleanups.delete(el);
+      revealCleanups.get(el)?.();
+      revealCleanups.delete(el);
+    },
+  });
+
+  nuxtApp.vueApp.directive('hatch', {
+    getSSRProps: () => ({}),
+    mounted(el: HTMLElement) {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !window.matchMedia('(pointer: fine)').matches) return;
+
+      let frame = 0;
+      let pending: PointerEvent | null = null;
+
+      function apply() {
+        frame = 0;
+        if (!pending) return;
+        const rect = el.getBoundingClientRect();
+        const x = (pending.clientX - rect.left) / rect.width - 0.5;
+        const y = (pending.clientY - rect.top) / rect.height - 0.5;
+        el.style.setProperty('--shadow-x', `${(-x * 18).toFixed(1)}px`);
+        el.style.setProperty('--shadow-y', `${(-y * 12).toFixed(1)}px`);
+        pending = null;
+      }
+
+      function onMove(event: PointerEvent) {
+        pending = event;
+        frame ||= requestAnimationFrame(apply);
+      }
+
+      function reset() {
+        pending = null;
+        if (frame) cancelAnimationFrame(frame);
+        frame = 0;
+        el.style.removeProperty('--shadow-x');
+        el.style.removeProperty('--shadow-y');
+      }
+
+      el.addEventListener('pointermove', onMove);
+      el.addEventListener('pointerleave', reset);
+      hatchCleanups.set(el, () => {
+        el.removeEventListener('pointermove', onMove);
+        el.removeEventListener('pointerleave', reset);
+        if (frame) cancelAnimationFrame(frame);
+      });
+    },
+    unmounted(el: HTMLElement) {
+      hatchCleanups.get(el)?.();
+      hatchCleanups.delete(el);
     },
   });
 
@@ -70,15 +118,15 @@ export default defineNuxtPlugin((nuxtApp) => {
 
       el.addEventListener('pointermove', onMove);
       el.addEventListener('pointerleave', reset);
-      cleanups.set(el, () => {
+      tiltCleanups.set(el, () => {
         el.removeEventListener('pointermove', onMove);
         el.removeEventListener('pointerleave', reset);
         if (frame) cancelAnimationFrame(frame);
       });
     },
     unmounted(el: HTMLElement) {
-      cleanups.get(el)?.();
-      cleanups.delete(el);
+      tiltCleanups.get(el)?.();
+      tiltCleanups.delete(el);
     },
   });
 });

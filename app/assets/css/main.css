@@ -29,6 +29,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 ::selection { background: #185c3d; color: #fbfaf6; }
 
 .type-master { font-family: 'Inter', sans-serif; font-size: clamp(3rem, 7.2vw, 5.75rem); font-weight: 700; line-height: 1.04; letter-spacing: -.045em; }
+.hero-title { font-size: clamp(3rem, 6.8vw, 5.5rem); }
 .type-title { font-family: 'Inter', sans-serif; font-size: clamp(2.25rem, 5vw, 3.75rem); font-weight: 700; line-height: 1.02; letter-spacing: -.035em; }
 .type-body { font-size: 1.0625rem; line-height: 1.7; }
 .type-sub { font-size: .9375rem; line-height: 1.65; }
@@ -41,27 +42,27 @@ button, a { -webkit-tap-highlight-color: transparent; }
   align-items: center;
   justify-content: center;
   gap: .5rem;
-  padding: .72rem 1rem;
-  border: 1.5px solid transparent;
-  border-radius: 3px 2px 4px 2px / 2px 4px 2px 3px;
-  font-size: .875rem;
-  font-weight: 500;
+  padding: .95rem 1.45rem;
+  border: 0;
+  border-radius: 6px 9px 5px 8px / 8px 5px 9px 6px;
+  font-size: 1rem;
+  font-weight: 600;
   line-height: 1;
-  transition: background-color .2s ease, color .2s ease, transform .2s ease;
+  transition: background-color .2s ease, color .2s ease, transform .2s ease, box-shadow .2s ease;
 }
 .btn::after {
   content: '';
   position: absolute;
-  inset: -2px;
+  inset: -3px -4px -3px -3px;
   border: 1.4px solid #262622;
   border-radius: inherit;
   filter: url(#pencil-rough);
   pointer-events: none;
 }
-.btn:hover { transform: translate(-1px, -2px) rotate(-.4deg); }
-.btn-dark { background: #262622; color: #fbfaf6; }
+.btn:hover { transform: translate(-1px, -2px) rotate(-.4deg); box-shadow: 3px 4px 0 rgba(38, 38, 34, .2); }
+.btn-dark { background: #262622; color: #fbfaf6; box-shadow: 2px 3px 0 rgba(38, 38, 34, .18); }
 .btn-dark:hover { background: #185c3d; }
-.btn-outline { background: #fbfaf6; color: #262622; }
+.btn-outline { background: #fbfaf6; color: #262622; box-shadow: 2px 3px 0 rgba(38, 38, 34, .08); }
 
 /* Pencil styles: jittery hand-drawn outlines and under-text hatching. */
 .sketch-border { border-radius: 4px; }
@@ -97,6 +98,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   opacity: .66;
+  transform: translate3d(var(--shadow-x, 0px), var(--shadow-y, 0px), 0);
+  transition: transform .24s cubic-bezier(.2, .7, .2, 1);
   pointer-events: none;
 }
 
