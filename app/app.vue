@@ -15,7 +15,7 @@ const navItems = [
       </filter>
     </svg>
 
-    <header class="sticky top-0 z-30 bg-paper/90 backdrop-blur">
+    <header class="sticky top-0 z-30 bg-transparent">
       <div class="sketch-rule mx-auto flex w-full max-w-[1120px] items-center justify-between gap-6 px-5 py-4 sm:px-8">
         <NuxtLink class="brand flex items-center gap-3 text-[15px] font-semibold tracking-tight" to="/home">
           <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
