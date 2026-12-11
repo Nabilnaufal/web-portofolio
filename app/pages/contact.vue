@@ -29,14 +29,14 @@ function copyEmail() {
 <template>
   <section class="mx-auto w-full max-w-[1120px] px-5 pb-20 pt-12 sm:px-8 lg:pt-16">
     <p class="type-hand text-xl text-green">— Contact</p>
-    <h1 class="type-title mt-3 max-w-3xl">Let's build something useful.</h1>
-    <p class="type-body mt-4 max-w-xl text-ink/70">
+    <h1 class="type-title mt-3 max-w-3xl" v-reveal>Let's build something useful.</h1>
+    <p class="type-body mt-4 max-w-xl text-ink/70" v-reveal="80">
       Have a product idea, a system that needs fixing, or a mobile app ready to ship? Send a short
       note about the problem and the context. I will reply with a clear next step.
     </p>
 
-    <div class="mt-10 grid gap-5 lg:grid-cols-[1fr_1fr]">
-      <div class="sheet-card p-6 sm:p-8">
+    <div class="mt-10 grid gap-5 lg:grid-cols-[1fr_1fr]" v-reveal>
+      <div class="sheet-card p-6 sm:p-8" v-tilt="4">
         <p class="type-hand text-xl text-green">Email</p>
         <button class="btn btn-dark mt-3" @click="copyEmail">
           {{ email }}
@@ -54,7 +54,7 @@ function copyEmail() {
         </div>
       </div>
 
-      <div class="sheet-card overflow-hidden">
+      <div class="sheet-card overflow-hidden" v-tilt="4">
         <a
           v-for="channel in channels"
           :key="channel.label"
@@ -79,7 +79,7 @@ function copyEmail() {
       </div>
     </div>
 
-    <section class="mt-20 flex flex-col gap-5 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
+    <section class="mt-20 flex flex-col gap-5 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between" v-reveal>
       <p class="type-body max-w-xl text-ink/70">
         Not sure where to start? Tell me the problem, and we can figure out the shape of it together.
       </p>

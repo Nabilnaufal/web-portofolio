@@ -35,15 +35,74 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .type-hand { font-family: 'Caveat', 'Segoe Print', cursive; font-size: 1.5rem; font-weight: 600; line-height: 1.2; letter-spacing: 0; }
 .type-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .6875rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
 
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; padding: .72rem 1rem; border: 1px solid transparent; border-radius: .375rem; font-size: .875rem; font-weight: 500; line-height: 1; transition: background-color .2s ease, border-color .2s ease, color .2s ease, transform .2s ease; }
-.btn:hover { transform: translateY(-1px); }
-.btn-dark { background: #262622; border-color: #262622; color: #fbfaf6; }
-.btn-dark:hover { background: #185c3d; border-color: #185c3d; }
-.btn-outline { background: #fbfaf6; border-color: rgba(38, 38, 34, .32); color: #262622; }
-.btn-outline:hover { border-color: #262622; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  padding: .72rem 1rem;
+  border: 1.5px solid transparent;
+  border-radius: 18px 8px 20px 9px / 9px 20px 8px 18px;
+  font-size: .875rem;
+  font-weight: 500;
+  line-height: 1;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+.btn:hover { transform: translate(-1px, -2px) rotate(-.4deg); }
+.btn-dark { background: #262622; border-color: #262622; color: #fbfaf6; box-shadow: 2px 3px 0 rgba(38, 38, 34, .18); }
+.btn-dark:hover { background: #185c3d; border-color: #185c3d; box-shadow: 4px 6px 0 rgba(38, 38, 34, .2); }
+.btn-outline { background: #fbfaf6; border-color: rgba(38, 38, 34, .45); color: #262622; box-shadow: 2px 3px 0 rgba(38, 38, 34, .1); }
+.btn-outline:hover { border-color: #262622; box-shadow: 4px 6px 0 rgba(38, 38, 34, .14); }
 
-.sheet-card { background: #fbfaf6; border: 1px solid rgba(38, 38, 34, .5); border-radius: 4px; box-shadow: 4px 4px 0 rgba(38, 38, 34, .055); }
-.tag { display: inline-flex; align-items: center; gap: .5rem; padding: .38rem .8rem; border: 1px solid rgba(38, 38, 34, .3); border-radius: 999px; background: #fbfaf6; font-size: .75rem; color: #3a3934; }
+/* Pencil styles: wobbly hand-drawn corners, hatch shading, and a faint
+   pencil offset shadow behind cards. */
+.sketch-border { border-radius: 14px 6px 16px 7px / 6px 15px 5px 14px; }
+.sheet-card {
+  position: relative;
+  background: #fbfaf6;
+  border: 1.5px solid rgba(38, 38, 34, .5);
+  border-radius: 16px 6px 18px 7px / 6px 17px 6px 16px;
+  box-shadow: 2px 3px 0 rgba(38, 38, 34, .06), 5px 7px 0 rgba(38, 38, 34, .035);
+}
+
+.hatch { position: relative; isolation: isolate; width: fit-content; }
+.hatch::before {
+  content: '';
+  position: absolute;
+  inset: .14em -.12em -.08em -.16em;
+  z-index: -1;
+  transform: rotate(-.7deg);
+  border-radius: 46% 54% 58% 42% / 52% 44% 56% 48%;
+  background-image: repeating-linear-gradient(118deg, rgba(38, 38, 34, .2) 0 1px, transparent 1px 6px);
+  -webkit-mask-image: radial-gradient(145% 140% at 36% 52%, #000 0 62%, transparent 82%);
+  mask-image: radial-gradient(145% 140% at 36% 52%, #000 0 62%, transparent 82%);
+  opacity: .5;
+  pointer-events: none;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .38rem .85rem;
+  border: 1.5px solid rgba(38, 38, 34, .32);
+  border-radius: 999px 140px 999px 120px / 120px 999px 140px 999px;
+  background: #fbfaf6;
+  font-size: .75rem;
+  color: #3a3934;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity .7s cubic-bezier(.2, .7, .2, 1), transform .7s cubic-bezier(.2, .7, .2, 1);
+}
+.reveal.is-revealed { opacity: 1; transform: none; }
+.tilt {
+  transform-style: preserve-3d;
+  transition: transform .4s cubic-bezier(.2, .7, .2, 1);
+  will-change: transform;
+}
 .nav-link { position: relative; padding-bottom: .25rem; color: #3a3934; transition: color .2s ease; }
 .nav-link:hover { color: #185c3d; }
 .nav-link.active {
@@ -81,4 +140,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .page-enter-active, .page-leave-active { transition: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .tilt { transition: none; }
 }

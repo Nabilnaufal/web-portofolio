@@ -39,17 +39,17 @@ const gear = [
 
 <template>
   <section class="mx-auto w-full max-w-[1120px] px-5 pb-20 pt-12 sm:px-8 lg:pt-16">
-    <div class="tag">
+    <div class="tag" v-reveal>
       <span class="size-1.5 rounded-full bg-green" aria-hidden="true"></span>
       available for freelance work
     </div>
 
     <div class="mt-7 grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
       <div>
-        <h1 class="type-master max-w-4xl">
-          Backend systems<br />
-          and mobile apps,<br />
-          built to last.
+        <h1 class="type-master max-w-4xl" v-reveal="80">
+          <span class="hatch">Backend systems</span><br />
+          <span class="hatch">and mobile apps,</span><br />
+          <span class="hatch">built to last.</span>
         </h1>
         <p class="type-body mt-6 max-w-xl text-ink/75">
           I'm Naufal Nabil, a developer based in Medan. I build APIs, mobile apps, and the data
@@ -62,7 +62,7 @@ const gear = [
       </div>
     </div>
 
-    <div class="mt-12 grid gap-6 border-t border-line pt-8 sm:grid-cols-3">
+    <div class="mt-12 grid gap-6 border-t border-line pt-8 sm:grid-cols-3" v-reveal>
       <div v-for="detail in details" :key="detail.label">
         <p class="type-hand text-xl text-green">{{ detail.label }}</p>
         <p class="type-sub mt-1 text-ink/75">{{ detail.value }}</p>
@@ -79,8 +79,8 @@ const gear = [
         </p>
       </div>
 
-      <div class="mt-8 grid gap-4 md:grid-cols-3">
-        <article v-for="(skill, index) in skills" :key="skill.title" class="sheet-card p-6">
+      <div class="mt-8 grid gap-4 md:grid-cols-3" v-reveal>
+        <article v-for="(skill, index) in skills" :key="skill.title" class="sheet-card p-6" v-tilt="5">
           <p class="type-mono text-green">0{{ index + 1 }}</p>
           <h3 class="mt-3 text-xl font-semibold tracking-tight">{{ skill.title }}</h3>
           <p class="type-sub mt-2 text-ink/70">{{ skill.description }}</p>
@@ -98,7 +98,7 @@ const gear = [
         <p class="type-mono text-muted">{{ toolkit.length }} tools</p>
       </div>
 
-      <div class="mt-8 grid grid-cols-2 border-l border-t border-line sm:grid-cols-3">
+      <div class="mt-8 grid grid-cols-2 border-l border-t border-line sm:grid-cols-3" v-reveal>
         <div v-for="tool in toolkit" :key="tool" class="border-b border-r border-line px-4 py-3 text-sm font-medium">
           {{ tool }}
         </div>
@@ -109,15 +109,15 @@ const gear = [
       <p class="type-hand text-xl text-green">— Gear I use</p>
       <h2 class="type-title mt-3">My daily setup.</h2>
 
-      <div class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <div v-for="item in gear" :key="item.label" class="sheet-card p-5">
+      <div class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" v-reveal>
+        <div v-for="item in gear" :key="item.label" class="sheet-card p-5" v-tilt="6">
           <p class="type-hand text-xl text-green">{{ item.label }}</p>
           <p class="mt-1 text-sm font-medium leading-6">{{ item.value }}</p>
         </div>
       </div>
     </section>
 
-    <section class="mt-20 flex flex-col gap-5 border-t border-line pt-8 sm:flex-row sm:items-end sm:justify-between">
+    <section class="mt-20 flex flex-col gap-5 border-t border-line pt-8 sm:flex-row sm:items-end sm:justify-between" v-reveal>
       <div>
         <p class="type-hand text-xl text-green">— Next</p>
         <h2 class="mt-2 text-3xl font-semibold tracking-tight">Tell me what you're trying to build.</h2>

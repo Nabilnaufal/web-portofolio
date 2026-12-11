@@ -48,7 +48,7 @@ async function toggle(project) {
 <template>
   <section class="mx-auto w-full max-w-[1120px] px-5 pb-20 pt-12 sm:px-8 lg:pt-16">
     <p class="type-hand text-xl text-green">— Work</p>
-    <div class="mt-3 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+    <div class="mt-3 flex flex-col justify-between gap-4 sm:flex-row sm:items-end" v-reveal>
       <div class="max-w-2xl">
         <h1 class="type-title">Selected work.</h1>
         <p class="type-body mt-4 max-w-xl text-ink/70">
@@ -61,12 +61,13 @@ async function toggle(project) {
       </p>
     </div>
 
-    <div class="mt-10 grid gap-5 lg:grid-cols-2">
+    <div class="mt-10 grid gap-5 lg:grid-cols-2" v-reveal>
       <article
         v-for="project in projects"
         :key="project.repo"
         class="sheet-card overflow-hidden transition-colors"
         :class="expanded === project.repo ? 'border-green/60' : ''"
+        v-tilt="3"
       >
         <button
           type="button"
@@ -111,7 +112,7 @@ async function toggle(project) {
       </article>
     </div>
 
-    <section class="mt-20 flex flex-col gap-5 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
+    <section class="mt-20 flex flex-col gap-5 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between" v-reveal>
       <p class="type-body max-w-xl text-ink/70">
         More experiments and smaller builds live on GitHub.
       </p>
