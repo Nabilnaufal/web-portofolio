@@ -46,83 +46,78 @@ async function toggle(project) {
 </script>
 
 <template>
-  <section class="border-b border-line px-5 py-8 sm:px-8 lg:px-12 lg:py-12">
-    <div class="mb-3 flex items-center justify-between text-[11px] uppercase tracking-[.2em] text-paper/35">
-      <span>session_01 / work</span>
-      <span>{{ projects.length }} panels · node_026</span>
-    </div>
-
-    <div class="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+  <section class="mx-auto w-full max-w-[1120px] px-5 pb-20 pt-12 sm:px-8 lg:pt-16">
+    <p class="type-hand text-xl text-green">— Work</p>
+    <div class="mt-3 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
       <div class="max-w-2xl">
-        <p class="type-label text-paper/40">02 / work</p>
-        <h1 class="type-title mt-4">Projects</h1>
+        <h1 class="type-title">Selected work.</h1>
+        <p class="type-body mt-4 max-w-xl text-ink/70">
+          A small collection of backend, mobile, and tooling projects. Each panel opens the actual
+          README from its GitHub repository.
+        </p>
       </div>
-      <p class="type-meta max-w-xs text-paper/35 sm:text-right">
+      <p class="type-mono max-w-[220px] text-muted sm:text-right">
         click a panel to expand /<br />readme fetched live
       </p>
     </div>
 
-    <div class="grid gap-3 lg:grid-cols-2">
+    <div class="mt-10 grid gap-5 lg:grid-cols-2">
       <article
         v-for="project in projects"
         :key="project.repo"
-        class="terminal-pane overflow-hidden transition-colors"
-        :class="expanded === project.repo ? 'border-paper/70' : 'hover:border-paper/50'"
+        class="sheet-card overflow-hidden transition-colors"
+        :class="expanded === project.repo ? 'border-green/60' : ''"
       >
-        <button type="button" class="group block w-full text-left" :aria-expanded="expanded === project.repo" @click="toggle(project)">
-          <div class="relative aspect-[2/1] overflow-hidden bg-[#151515]">
+        <button
+          type="button"
+          class="group block w-full text-left"
+          :aria-expanded="expanded === project.repo"
+          @click="toggle(project)"
+        >
+          <div class="relative aspect-[2/1] overflow-hidden border-b border-line bg-[#ece8dd]">
             <img
               :src="project.cover"
               :alt="`${project.name} repository preview`"
-              class="h-full w-full object-cover opacity-70 grayscale transition-opacity duration-300 group-hover:opacity-90"
+              class="h-full w-full object-cover grayscale transition-transform duration-300 group-hover:scale-[1.02]"
               loading="lazy"
             />
-            <div class="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-ink/20" aria-hidden="true"></div>
-            <span class="type-meta absolute left-3 top-3 border border-paper/30 bg-ink/85 px-2 py-1 text-paper/80">panel {{ project.id }}</span>
-            <span class="type-meta absolute bottom-3 right-3 border border-paper/40 bg-ink/85 px-2 py-1 text-paper">{{ expanded === project.repo ? 'close' : 'expand' }}</span>
+            <span class="type-mono absolute left-3 top-3 border border-ink/20 bg-sheet/90 px-2 py-1">panel {{ project.id }}</span>
+            <span class="type-mono absolute bottom-3 right-3 border border-ink/25 bg-sheet/90 px-2 py-1">
+              {{ expanded === project.repo ? 'close' : 'expand' }}
+            </span>
           </div>
           <div class="p-5 sm:p-6">
-            <span class="type-meta inline-block border border-line px-2 py-1 text-paper/55">{{ project.language }}</span>
-            <h2 class="mt-4 text-2xl font-extrabold uppercase tracking-tight">{{ project.name }}</h2>
-            <p class="type-sub mt-2 text-paper/60">{{ project.description }}</p>
+            <span class="type-mono inline-block border border-line bg-paper px-2 py-1 text-green">{{ project.language }}</span>
+            <h2 class="mt-3 text-2xl font-semibold tracking-tight">{{ project.name }}</h2>
+            <p class="type-sub mt-2 text-ink/70">{{ project.description }}</p>
           </div>
         </button>
 
         <div v-if="expanded === project.repo" class="border-t border-line p-5 sm:p-6">
           <div class="flex flex-wrap items-center justify-between gap-3">
-            <p class="type-meta text-paper/40">readme from repo</p>
-            <a
-              :href="repoUrl(project.repo)"
-              target="_blank"
-              rel="noreferrer"
-              class="type-label border border-line px-3 py-2 text-paper/70 transition-colors hover:border-paper hover:text-paper"
-            >
-              open repo ↗
+            <p class="type-hand text-xl text-green">README from repo</p>
+            <a :href="repoUrl(project.repo)" target="_blank" rel="noreferrer" class="btn btn-outline">
+              Open repo ↗
             </a>
           </div>
-          <p v-if="pending[project.repo]" class="type-sub mt-4 text-paper/45">loading readme...</p>
-          <p v-else-if="errors[project.repo]" class="type-sub mt-4 text-paper/45">{{ errors[project.repo] }}</p>
+          <p v-if="pending[project.repo]" class="type-sub mt-4 text-muted">loading readme...</p>
+          <p v-else-if="errors[project.repo]" class="type-sub mt-4 text-muted">{{ errors[project.repo] }}</p>
           <div
             v-else
-            class="readme type-sub mt-4 max-h-[420px] overflow-y-auto border border-line bg-[#0d0d0d] p-4 sm:p-5"
+            class="readme type-sub mt-4 max-h-[440px] overflow-y-auto border border-line bg-paper p-4 sm:p-5"
             v-html="readmes[project.repo]"
           ></div>
         </div>
       </article>
     </div>
 
-    <div class="terminal-pane mt-3 flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
-      <p class="type-sub max-w-2xl text-paper/60">
+    <section class="mt-20 flex flex-col gap-5 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
+      <p class="type-body max-w-xl text-ink/70">
         More experiments and smaller builds live on GitHub.
       </p>
-      <a
-        class="type-label shrink-0 border border-paper bg-paper px-4 py-3 font-bold text-ink transition-transform hover:translate-x-0.5 hover:translate-y-0.5"
-        href="https://github.com/Nabilnaufal"
-        target="_blank"
-        rel="noreferrer"
-      >
-        visit github ↗
+      <a class="btn btn-dark shrink-0" href="https://github.com/Nabilnaufal" target="_blank" rel="noreferrer">
+        Visit GitHub ↗
       </a>
-    </div>
+    </section>
   </section>
 </template>
