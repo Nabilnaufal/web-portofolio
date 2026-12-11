@@ -44,9 +44,9 @@ const gear = [
     <div class="mt-7 grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
       <div>
         <h1 class="type-master hero-title max-w-4xl" v-reveal="80" v-hatch>
-          <span class="hatch" data-shadow="Full-stack web apps">Full-stack <span class="scribble">web apps</span></span><br />
-          <span class="hatch" data-shadow="and mobile apps,">and <span class="scribble">mobile apps</span>,</span><br />
-          <span class="hatch" data-shadow="built to last.">built to last.</span>
+          <span class="hatch" data-shadow="Fullstack website">Fullstack <span class="scribble">website</span></span><br />
+          <span class="hatch" data-shadow="& Mobile Apps,">&amp; <span class="scribble">Mobile Apps</span>,</span><br />
+          <span class="hatch" data-shadow="Build to last">Build to last</span>
         </h1>
         <p class="type-body mt-6 max-w-xl text-ink/75">
           I'm Naufal Nabil, a full-stack web and mobile developer based in Medan. I build complete
