@@ -10,6 +10,9 @@
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
+    "@fontsource/caveat": "^5.3.1",
+    "@fontsource/inter": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
     "autoprefixer": "latest",
     "gsap": "^3.15.1",
     "nuxt": "^4.7.1",

@@ -1,7 +1,18 @@
 export default defineNuxtConfig({
   compatibilityDate: '2026-12-04',
   devtools: { enabled: false },
-  css: ['~/assets/css/main.css'],
+  css: [
+    '@fontsource/inter/latin-400.css',
+    '@fontsource/inter/latin-500.css',
+    '@fontsource/inter/latin-600.css',
+    '@fontsource/inter/latin-700.css',
+    '@fontsource/caveat/latin-500.css',
+    '@fontsource/caveat/latin-600.css',
+    '@fontsource/caveat/latin-700.css',
+    '@fontsource/jetbrains-mono/latin-500.css',
+    '@fontsource/jetbrains-mono/latin-600.css',
+    '~/assets/css/main.css',
+  ],
   postcss: {
     plugins: {
       tailwindcss: {},
