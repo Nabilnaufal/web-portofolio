@@ -109,6 +109,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   stroke-linecap: square;
   stroke-linejoin: miter;
 }
+.github-mark { width: 1rem; height: 1rem; flex: 0 0 auto; }
 
 .hatch { position: relative; display: inline-block; isolation: isolate; }
 .hatch::before {
