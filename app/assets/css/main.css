@@ -65,9 +65,11 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .sheet-card {
   position: relative;
   isolation: isolate;
-  background: #edf4ef;
+  background: #fbfaf6;
   border-radius: 5px;
   box-shadow: 2px 2px 0 rgba(38, 38, 34, .04);
+  transform-style: preserve-3d;
+  transition: box-shadow .3s ease, background-color .3s ease;
 }
 .sheet-card::before {
   content: '';
@@ -82,6 +84,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
   background-position: right top, left bottom;
   background-repeat: no-repeat;
   opacity: .65;
+  transform: translate3d(var(--card-shadow-x, 0px), var(--card-shadow-y, 0px), -1px);
+  transition: transform .24s cubic-bezier(.2, .7, .2, 1);
   pointer-events: none;
 }
 .sheet-card::after {
@@ -94,6 +98,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   pointer-events: none;
 }
 .sheet-card.is-open::after { border-color: rgba(24, 92, 61, .7); }
+.sheet-card:hover { box-shadow: 6px 8px 0 rgba(38, 38, 34, .08); }
 
 .brand-mark {
   width: 1.8rem;
