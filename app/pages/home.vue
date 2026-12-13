@@ -2,19 +2,19 @@
 const details = [
   { label: 'Role', value: 'Full-stack web & mobile developer' },
   { label: 'Location', value: 'Medan, Indonesia / UTC+7' },
-  { label: 'Status', value: 'Open to freelance work' },
+  { label: 'Status', value: 'Open to work & colaborate' },
 ];
 
 const skills = [
   {
     title: 'Full-stack web',
     description: 'Interfaces, APIs, authentication, and data models that work together as one product.',
-    stack: 'Vue · Node.js · Laravel',
+    stack: 'Vue · Node.js(Express JS) · Laravel',
   },
   {
     title: 'Mobile apps',
     description: 'Lightweight Flutter apps with offline-first data and clear, predictable interactions.',
-    stack: 'Flutter · Firebase',
+    stack: 'Flutter · Firebase · Supabase',
   },
   {
     title: 'Data & infrastructure',
@@ -23,7 +23,7 @@ const skills = [
   },
 ];
 
-const toolkit = ['Go', 'Node.js', 'Laravel', 'Flutter', 'Vue', 'PostgreSQL', 'MySQL', 'Redis', 'Docker'];
+const toolkit = ['Rust', 'Express JS', 'Laravel', 'Flutter', 'Vue', 'PostgreSQL', 'MySQL', 'Redis', 'Git'];
 
 const gear = [
   { label: 'OS', value: 'Arch Linux' },
@@ -49,7 +49,7 @@ const gear = [
           <span class="hatch" data-shadow="Build to last">Build to last</span>
         </h1>
         <p class="type-body mt-6 max-w-xl text-ink/75">
-          I'm Naufal Nabil, a full-stack web and mobile developer based in Medan. I build complete
+          I'm Naufal Nabil, a full-stack web and mobile developer based in Medan,Indonesia. I build complete
           products from interface to API and data layer — with a focus on software that stays simple,
           useful, and easy to maintain.
         </p>
