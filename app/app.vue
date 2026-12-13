@@ -17,13 +17,13 @@ const navItems = [
     </svg>
 
     <header class="relative z-30 bg-transparent">
-      <div class="sketch-rule mx-auto flex w-full max-w-[1416px] items-center justify-between gap-6 px-5 py-4 sm:px-8">
-        <NuxtLink class="brand flex items-center gap-3 text-[15px] font-semibold tracking-tight" to="/home">
+      <div class="sketch-rule mx-auto flex w-full max-w-[1416px] items-center justify-between gap-6 px-5 py-5 sm:px-8">
+        <NuxtLink class="brand flex items-center gap-3 text-[18px] font-semibold tracking-tight" to="/home">
           <img class="brand-mark" src="/n-logo.png" alt="" aria-hidden="true" />
-          naufal nabil
+          Naufal Nabil
         </NuxtLink>
-        <div class="flex items-center gap-8">
-          <nav class="flex items-center gap-7 text-sm">
+        <div class="flex items-center gap-10">
+          <nav class="flex items-center gap-9 text-base">
             <NuxtLink
               v-for="item in navItems"
               :key="item.id"
@@ -33,7 +33,7 @@ const navItems = [
               {{ item.label }}
             </NuxtLink>
           </nav>
-          <a class="btn btn-dark hidden items-center sm:inline-flex" href="https://github.com/Nabilnaufal" target="_blank" rel="noreferrer">
+          <a class="btn btn-dark hidden items-center text-[15px] sm:inline-flex" href="https://github.com/Nabilnaufal" target="_blank" rel="noreferrer">
             <svg class="github-mark" viewBox="0 0 24 24" aria-hidden="true">
               <path fill="currentColor" d="M12 .6a11.4 11.4 0 0 0-3.6 22.2c.57.1.78-.25.78-.55v-2.16c-3.17.69-3.84-1.34-3.84-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.74 2.68 1.24 3.33.95.1-.74.4-1.24.73-1.53-2.53-.29-5.18-1.26-5.18-5.62 0-1.24.44-2.25 1.17-3.04-.12-.29-.51-1.44.11-3 0 0 .95-.3 3.13 1.16a10.86 10.86 0 0 1 5.7 0c2.18-1.46 3.13-1.16 3.13-1.16.62 1.56.23 2.71.11 3 .73.79 1.17 1.8 1.17 3.04 0 4.37-2.66 5.33-5.2 5.61.41.36.78 1.07.78 2.16v3.2c0 .3.2.66.79.55A11.4 11.4 0 0 0 12 .6Z" />
             </svg>
