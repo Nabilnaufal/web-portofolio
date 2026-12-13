@@ -38,7 +38,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   transform-style: preserve-3d;
   transform-origin: center center;
   will-change: transform;
-  box-shadow: var(--card-shadow-x, 3px) var(--card-shadow-y, 5px) 26px rgba(38, 38, 34, .2);
+  box-shadow: 6px 10px 26px rgba(38, 38, 34, .18);
 }
 .hero-portrait::before {
   content: '';
@@ -59,7 +59,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   filter: url(#pencil-rough);
   pointer-events: none;
 }
-.hero-portrait img {
+.hero-portrait > img {
   display: block;
   width: 100%;
   aspect-ratio: 3 / 4;
@@ -70,36 +70,49 @@ button, a { -webkit-tap-highlight-color: transparent; }
   transform: translateZ(26px);
   transition: filter .3s ease;
 }
-.portrait-sheen {
+.portrait-lens {
   position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  background: radial-gradient(circle 9rem at var(--spot-x, 50%) var(--spot-y, 50%), rgba(255, 255, 255, .38), transparent 70%);
-  mix-blend-mode: soft-light;
-  opacity: 0;
-  transition: opacity .25s ease;
-}
-.hero-portrait:hover .portrait-sheen { opacity: 1; }
-.hero-portrait .hero-portrait-color {
-  position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
   z-index: 1;
-  height: 100%;
-  margin: 0;
+  width: 34%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(var(--lens-x, 0px), var(--lens-y, 0px), 46px);
+  transition: opacity .25s ease;
+  will-change: transform;
+  box-shadow: 0 0 0 2px rgba(251, 250, 246, .75), 0 8px 18px rgba(38, 38, 34, .22);
+}
+.hero-portrait:hover .portrait-lens { opacity: 1; }
+.portrait-lens img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--card-w, 100%);
+  height: var(--card-h, 100%);
+  max-width: none;
   object-fit: cover;
   object-position: center 18%;
-  opacity: 0;
   filter: saturate(1.05) contrast(1.04);
-  clip-path: circle(0% at var(--spot-x, 50%) var(--spot-y, 50%));
-  transform: translateZ(46px) scale(1.015);
-  transition: clip-path .22s ease-out, opacity .22s ease-out;
+  transform: translate3d(calc(-1 * var(--lens-x, 0px)), calc(-1 * var(--lens-y, 0px)), 0);
+  will-change: transform;
 }
-.hero-portrait:hover .hero-portrait-color {
-  opacity: 1;
-  clip-path: circle(14% at var(--spot-x, 50%) var(--spot-y, 50%));
+.portrait-sheen {
+  position: absolute;
+  inset: -50%;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(circle at center, rgba(255, 255, 255, .3), transparent 60%);
+  opacity: 0;
+  transform: translate3d(var(--sheen-x, 0px), var(--sheen-y, 0px), 60px);
+  transition: opacity .25s ease;
+  will-change: transform;
 }
-.hero-portrait:hover img:first-child {
+.hero-portrait:hover .portrait-sheen { opacity: 1; }
+.hero-portrait:hover .portrait-base {
   transform: translateZ(20px) scale(1.025);
   filter: grayscale(1) contrast(1.05);
 }

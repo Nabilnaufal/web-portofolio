@@ -75,11 +75,6 @@ export default defineNuxtPlugin((nuxtApp) => {
         el.removeEventListener('pointermove', onMove);
         el.removeEventListener('pointerleave', reset);
         if (frame) cancelAnimationFrame(frame);
-        el.style.transform = '';
-        el.style.removeProperty('--card-shadow-x');
-        el.style.removeProperty('--card-shadow-y');
-        el.style.removeProperty('--spot-x');
-        el.style.removeProperty('--spot-y');
       });
     },
     unmounted(el: HTMLElement) {
@@ -96,31 +91,50 @@ export default defineNuxtPlugin((nuxtApp) => {
 
       const max = Number(binding.value) || 4;
       let frame = 0;
+      let lastTime = 0;
       let targetX = 0;
       let targetY = 0;
       let currentX = 0;
       let currentY = 0;
       el.classList.add('tilt');
 
-      function apply() {
+      function apply(now?: number) {
         frame = 0;
-        currentX += (targetX - currentX) * 0.16;
-        currentY += (targetY - currentY) * 0.16;
+        const elapsed = lastTime ? Math.min(now! - lastTime, 50) : 16.7;
+        lastTime = now || 0;
+        // Frame-rate independent easing so the motion feels the same at 60Hz and 144Hz.
+        const ease = 1 - Math.pow(1 - 0.16, elapsed / 16.7);
+        currentX += (targetX - currentX) * ease;
+        currentY += (targetY - currentY) * ease;
         const x = currentX;
         const y = currentY;
-        el.style.setProperty('--spot-x', `${((x + 0.5) * 100).toFixed(1)}%`);
-        el.style.setProperty('--spot-y', `${((y + 0.5) * 100).toFixed(1)}%`);
+        // Use the element's layout size (not its transformed bounding box) to avoid feedback jitter.
+        const w = el.offsetWidth;
+        const h = el.offsetHeight;
+        const px = w / 2 + x * w;
+        const py = h / 2 + y * h;
+        el.style.setProperty('--card-w', `${w}px`);
+        el.style.setProperty('--card-h', `${h}px`);
         el.style.setProperty('--card-shadow-x', `${(-x * 26).toFixed(1)}px`);
         el.style.setProperty('--card-shadow-y', `${(-y * 20).toFixed(1)}px`);
+        el.style.setProperty('--lens-x', `${(px - w * 0.17).toFixed(1)}px`);
+        el.style.setProperty('--lens-y', `${(py - w * 0.17).toFixed(1)}px`);
+        el.style.setProperty('--sheen-x', `${(px - w / 2).toFixed(1)}px`);
+        el.style.setProperty('--sheen-y', `${(py - h / 2).toFixed(1)}px`);
         el.style.transform = `perspective(800px) rotateX(${(-y * max).toFixed(2)}deg) rotateY(${(x * max).toFixed(2)}deg) translateY(-8px) scale(1.015)`;
         const settled = Math.abs(targetX - currentX) < 0.001 && Math.abs(targetY - currentY) < 0.001;
-        if (!settled) frame = requestAnimationFrame(apply);
+        if (settled) lastTime = 0;
+        else frame = requestAnimationFrame(apply);
       }
 
       function onMove(event: PointerEvent) {
         const rect = el.getBoundingClientRect();
-        targetX = (event.clientX - rect.left) / rect.width - 0.5;
-        targetY = (event.clientY - rect.top) / rect.height - 0.5;
+        const w = el.offsetWidth || 1;
+        const h = el.offsetHeight || 1;
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        targetX = (event.clientX - cx) / w;
+        targetY = (event.clientY - cy) / h;
         frame ||= requestAnimationFrame(apply);
       }
 
