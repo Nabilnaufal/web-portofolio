@@ -11,8 +11,8 @@ const channels = [
   },
   {
     label: 'LinkedIn',
-    value: 'linkedin.com/in/naufal-nabil',
-    href: 'https://www.linkedin.com/in/naufal-nabil',
+    value: 'linkedin.com/in/naufal-nabil-0171b9382',
+    href: 'https://www.linkedin.com/in/naufal-nabil-0171b9382/',
     note: 'professional profile',
   },
 ];

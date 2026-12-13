@@ -51,7 +51,7 @@ const navItems = [
         <div class="type-mono flex flex-wrap items-center gap-x-5 gap-y-2 text-muted">
           <a class="hover:text-green" href="mailto:naufalnabil917@gmail.com">naufalnabil917@gmail.com</a>
           <a class="hover:text-green" href="https://github.com/Nabilnaufal" target="_blank" rel="noreferrer">github</a>
-          <a class="hover:text-green" href="https://www.linkedin.com/in/naufal-nabil" target="_blank" rel="noreferrer">linkedin</a>
+          <a class="hover:text-green" href="https://www.linkedin.com/in/naufal-nabil-0171b9382/" target="_blank" rel="noreferrer">linkedin</a>
         </div>
       </div>
     </footer>
