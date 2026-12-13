@@ -96,25 +96,33 @@ export default defineNuxtPlugin((nuxtApp) => {
       let targetY = 0;
       let currentX = 0;
       let currentY = 0;
+      // Untransformed box, so the tilt target never chases its own rotated bounds.
+      let box = { left: 0, top: 0, width: 1, height: 1 };
       el.classList.add('tilt');
+
+      function measure() {
+        const previous = el.style.transform;
+        el.style.transform = 'none';
+        box = el.getBoundingClientRect();
+        el.style.transform = previous;
+      }
 
       function apply(now?: number) {
         frame = 0;
         const elapsed = lastTime ? Math.min(now! - lastTime, 50) : 16.7;
         lastTime = now || 0;
-        // Frame-rate independent easing so the motion feels the same at 60Hz and 144Hz.
-        const ease = 1 - Math.pow(1 - 0.16, elapsed / 16.7);
+        // Frame-rate independent easing: responsive but still smoothed.
+        const ease = 1 - Math.pow(1 - 0.5, elapsed / 16.7);
         currentX += (targetX - currentX) * ease;
         currentY += (targetY - currentY) * ease;
         const x = currentX;
         const y = currentY;
-        // Use the element's layout size (not its transformed bounding box) to avoid feedback jitter.
-        const w = el.offsetWidth;
-        const h = el.offsetHeight;
+        const w = box.width || el.offsetWidth;
+        const h = box.height || el.offsetHeight;
         const px = w / 2 + x * w;
         const py = h / 2 + y * h;
-        el.style.setProperty('--card-w', `${w}px`);
-        el.style.setProperty('--card-h', `${h}px`);
+        el.style.setProperty('--card-w', `${w.toFixed(1)}px`);
+        el.style.setProperty('--card-h', `${h.toFixed(1)}px`);
         el.style.setProperty('--card-shadow-x', `${(-x * 26).toFixed(1)}px`);
         el.style.setProperty('--card-shadow-y', `${(-y * 20).toFixed(1)}px`);
         el.style.setProperty('--lens-x', `${(px - w * 0.17).toFixed(1)}px`);
@@ -128,13 +136,10 @@ export default defineNuxtPlugin((nuxtApp) => {
       }
 
       function onMove(event: PointerEvent) {
-        const rect = el.getBoundingClientRect();
-        const w = el.offsetWidth || 1;
-        const h = el.offsetHeight || 1;
-        const cx = rect.left + rect.width / 2;
-        const cy = rect.top + rect.height / 2;
-        targetX = (event.clientX - cx) / w;
-        targetY = (event.clientY - cy) / h;
+        const cx = box.left + box.width / 2;
+        const cy = box.top + box.height / 2;
+        targetX = (event.clientX - cx) / (box.width || 1);
+        targetY = (event.clientY - cy) / (box.height || 1);
         frame ||= requestAnimationFrame(apply);
       }
 
@@ -144,11 +149,18 @@ export default defineNuxtPlugin((nuxtApp) => {
         frame ||= requestAnimationFrame(apply);
       }
 
+      measure();
+      el.addEventListener('pointerenter', measure);
       el.addEventListener('pointermove', onMove);
       el.addEventListener('pointerleave', reset);
+      window.addEventListener('scroll', measure, { passive: true });
+      window.addEventListener('resize', measure);
       tiltCleanups.set(el, () => {
+        el.removeEventListener('pointerenter', measure);
         el.removeEventListener('pointermove', onMove);
         el.removeEventListener('pointerleave', reset);
+        window.removeEventListener('scroll', measure);
+        window.removeEventListener('resize', measure);
         if (frame) cancelAnimationFrame(frame);
       });
     },
