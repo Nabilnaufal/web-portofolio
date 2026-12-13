@@ -1,5 +1,5 @@
 <script setup>
-const email = 'hello@naufalnabil.dev';
+const email = 'naufalnabil917@gmail.com';
 const copied = ref(false);
 
 const channels = [
@@ -83,7 +83,7 @@ function copyEmail() {
       <p class="type-body max-w-xl text-ink/70">
         Not sure where to start? Tell me the problem, and we can figure out the shape of it together.
       </p>
-      <a class="btn btn-outline shrink-0" href="mailto:hello@naufalnabil.dev">Send an email ↗</a>
+      <a class="btn btn-outline shrink-0" href="mailto:naufalnabil917@gmail.com">Send an email ↗</a>
     </section>
   </section>
 </template>

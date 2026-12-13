@@ -49,7 +49,7 @@ const navItems = [
       <div class="mx-auto flex w-full max-w-[1416px] flex-col gap-4 px-5 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-8">
         <p class="type-hand text-xl text-green">built with intention, 2026</p>
         <div class="type-mono flex flex-wrap items-center gap-x-5 gap-y-2 text-muted">
-          <a class="hover:text-green" href="mailto:hello@naufalnabil.dev">hello@naufalnabil.dev</a>
+          <a class="hover:text-green" href="mailto:naufalnabil917@gmail.com">naufalnabil917@gmail.com</a>
           <a class="hover:text-green" href="https://github.com/Nabilnaufal" target="_blank" rel="noreferrer">github</a>
           <a class="hover:text-green" href="https://www.linkedin.com/in/naufal-nabil" target="_blank" rel="noreferrer">linkedin</a>
         </div>
