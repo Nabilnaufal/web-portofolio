@@ -8,7 +8,7 @@ const errors = reactive({});
 
 const repoUrl = (repo) => `https://github.com/Nabilnaufal/${repo}`;
 
-function sanitizeReadme(html) {
+function sanitizeReadme(html, repo) {
   const doc = new DOMParser().parseFromString(html, 'text/html');
   doc.querySelectorAll('script, style, iframe, object, embed, link, meta, svg, .anchor').forEach((element) => element.remove());
   doc.querySelectorAll('*').forEach((element) => {
@@ -17,6 +17,12 @@ function sanitizeReadme(html) {
         element.removeAttribute(attribute.name);
       }
     }
+  });
+  const rawBase = `https://raw.githubusercontent.com/Nabilnaufal/${repo}/main/`;
+  doc.querySelectorAll('img').forEach((image) => {
+    const src = image.getAttribute('src');
+    if (!src || /^(data:|https?:\/\/)/i.test(src)) return;
+    image.setAttribute('src', new URL(src.replace(/^\/+/, ''), rawBase).href);
   });
   return doc.body.innerHTML;
 }
@@ -36,7 +42,7 @@ async function toggle(project) {
       headers: { Accept: 'application/vnd.github.html+json' },
     });
     if (!response.ok) throw new Error(String(response.status));
-    readmes[project.repo] = sanitizeReadme(await response.text());
+    readmes[project.repo] = sanitizeReadme(await response.text(), project.repo);
   } catch {
     errors[project.repo] = 'Could not load the README right now.';
   } finally {
@@ -50,7 +56,7 @@ async function toggle(project) {
     <p class="type-hand text-xl text-green">— Work</p>
     <div class="mt-3 flex flex-col justify-between gap-4 sm:flex-row sm:items-end" v-reveal>
       <div class="max-w-2xl">
-        <h1 class="type-title">Selected work.</h1>
+        <h1 class="type-title display-title" data-shadow="Selected work." v-hatch>Selected work.</h1>
         <p class="type-body mt-4 max-w-xl text-ink/70">
           A small collection of full-stack web, mobile, and tooling projects. Each panel opens the actual
           README from its GitHub repository.
@@ -65,7 +71,7 @@ async function toggle(project) {
       <article
         v-for="project in projects"
         :key="project.repo"
-        class="sheet-card transition-colors"
+        class="sheet-card flex h-full flex-col transition-colors"
         :class="expanded === project.repo ? 'is-open' : ''"
         v-tilt="3"
       >
@@ -83,12 +89,9 @@ async function toggle(project) {
               loading="lazy"
             />
             <span class="type-mono absolute left-3 top-3 border border-ink/20 bg-sheet/90 px-2 py-1">panel {{ project.id }}</span>
-            <span class="type-mono absolute bottom-3 right-3 border border-ink/25 bg-sheet/90 px-2 py-1">
-              {{ expanded === project.repo ? 'close' : 'expand' }}
-            </span>
           </div>
-          <div class="p-5 sm:p-6">
-            <span class="type-mono inline-block border border-line bg-paper px-2 py-1 text-green">{{ project.language }}</span>
+          <div class="flex flex-1 flex-col p-5 sm:p-6">
+            <span class="type-mono inline-block self-start border border-line bg-paper px-2 py-1 text-green">{{ project.language }}</span>
             <h2 class="mt-3 text-2xl font-semibold tracking-tight">{{ project.name }}</h2>
             <p class="type-sub mt-2 text-ink/70">{{ project.description }}</p>
           </div>

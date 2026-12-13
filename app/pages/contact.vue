@@ -29,7 +29,7 @@ function copyEmail() {
 <template>
   <section class="mx-auto w-full max-w-[1416px] px-5 pb-20 pt-12 sm:px-8 lg:pt-16">
     <p class="type-hand text-xl text-green">— Contact</p>
-    <h1 class="type-title mt-3 max-w-3xl" v-reveal>Let's build something useful.</h1>
+    <h1 class="type-title display-title mt-3 max-w-3xl" data-shadow="Let's build something useful." v-reveal v-hatch>Let's build something useful.</h1>
     <p class="type-body mt-4 max-w-xl text-ink/70" v-reveal="80">
       Have a product idea, a system that needs fixing, or a mobile app ready to ship? Send a short
       note about the problem and the context. I will reply with a clear next step.

@@ -78,7 +78,10 @@ const gear = [
     <section class="mt-20">
       <p class="type-hand text-xl text-green">— Skills</p>
       <div class="mt-4 grid gap-8 lg:grid-cols-[1fr_1fr] lg:items-end">
-        <h2 class="type-title">Build it simple.<br />Keep it running.</h2>
+        <h2 class="type-title" v-hatch>
+          <span class="hatch" data-shadow="Build it simple.">Build it simple.</span><br />
+          <span class="hatch" data-shadow="Keep it running.">Keep it running.</span>
+        </h2>
         <p class="type-body max-w-xl text-ink/70">
           I care about the parts that are easy to skip: clear APIs, sensible data models, and
           interfaces that stay out of the way. Good software should feel calm on the inside too.
@@ -99,7 +102,7 @@ const gear = [
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p class="type-hand text-xl text-green">— Languages and tools</p>
-          <h2 class="type-title mt-3">The stack I use.</h2>
+          <h2 class="type-title display-title mt-3" data-shadow="The stack I use." v-hatch>The stack I use.</h2>
         </div>
         <p class="type-mono text-muted">{{ toolkit.length }} tools</p>
       </div>
@@ -113,7 +116,7 @@ const gear = [
 
     <section class="mt-20">
       <p class="type-hand text-xl text-green">— Gear I use</p>
-      <h2 class="type-title mt-3">My daily setup.</h2>
+      <h2 class="type-title display-title mt-3" data-shadow="My daily setup." v-hatch>My daily setup.</h2>
 
       <div class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" v-reveal>
         <div v-for="item in gear" :key="item.label" class="sheet-card p-5" v-tilt="6">
@@ -126,7 +129,7 @@ const gear = [
     <section class="mt-20 flex flex-col gap-5 border-t border-line pt-8 sm:flex-row sm:items-end sm:justify-between" v-reveal>
       <div>
         <p class="type-hand text-xl text-green">— Next</p>
-        <h2 class="mt-2 text-3xl font-semibold tracking-tight">Tell me what you're trying to build.</h2>
+        <h2 class="display-title mt-2 text-3xl font-semibold tracking-tight" data-shadow="Tell me what you're trying to build." v-hatch>Tell me what you're trying to build.</h2>
       </div>
       <NuxtLink class="btn btn-dark shrink-0" to="/contact">Start a conversation ↗</NuxtLink>
     </section>

@@ -19,10 +19,6 @@ body {
   margin: 0;
   min-width: 320px;
   background-color: #f4f1e9;
-  background-image:
-    linear-gradient(to right, rgba(24, 92, 61, .055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(24, 92, 61, .055) 1px, transparent 1px);
-  background-size: 32px 32px;
 }
 button, a, input { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
@@ -129,6 +125,35 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .hero-portrait { grid-column: 2; grid-row: 1 / span 2; }
 }
 .type-title { font-family: 'Inter', sans-serif; font-size: clamp(2.25rem, 5vw, 3.75rem); font-weight: 700; line-height: 1.02; letter-spacing: -.035em; }
+.display-title {
+  position: relative;
+  isolation: isolate;
+  display: inline-block;
+  text-wrap: balance;
+}
+.display-title::before {
+  content: attr(data-shadow);
+  position: absolute;
+  inset: .15em auto auto .06em;
+  z-index: -1;
+  color: transparent;
+  width: 100%;
+  white-space: normal;
+  background-image: repeating-linear-gradient(118deg, rgba(38, 38, 34, .58) 0 1px, transparent 1px 5px);
+  background-size: 100% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  opacity: .7;
+  transform: translate3d(var(--shadow-x, 0px), var(--shadow-y, 0px), 0);
+  transition: transform .24s cubic-bezier(.2, .7, .2, 1);
+  animation: title-shadow-breathe 3.8s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes title-shadow-breathe {
+  0%, 100% { opacity: .58; }
+  50% { opacity: .72; }
+}
 .type-body { font-size: 1.0625rem; line-height: 1.7; }
 .type-sub { font-size: .9375rem; line-height: 1.65; }
 .type-hand { font-family: 'Caveat', 'Segoe Print', cursive; font-size: 1.5rem; font-weight: 600; line-height: 1.2; letter-spacing: 0; color: #185c3d; }
@@ -223,6 +248,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   transform: translate3d(var(--shadow-x, 0px), var(--shadow-y, 0px), 0);
   transition: transform .24s cubic-bezier(.2, .7, .2, 1);
   pointer-events: none;
+  animation: title-shadow-breathe 3.8s ease-in-out infinite;
 }
 
 .scribble {
@@ -312,4 +338,5 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .page-enter-active, .page-leave-active { transition: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .tilt { transition: none; }
+  .display-title::before, .hatch::before { animation: none; }
 }
