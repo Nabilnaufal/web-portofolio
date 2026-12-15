@@ -50,7 +50,7 @@ const gear = [
         </h1>
         <p class="type-body mt-6 max-w-xl text-ink/75">
           I'm Naufal Nabil, a full-stack web and mobile developer based in Medan,Indonesia. I build complete
-          products from interface to API and data layer — with a focus on software that stays simple,
+          products from interface to API and data layer — with a focus on software desain & architecture,
           useful, and easy to maintain.
         </p>
       </div>
