@@ -3,6 +3,7 @@ const route = useRoute();
 const navItems = [
   { id: 'home', label: 'Home' },
   { id: 'work', label: 'Work' },
+  { id: 'experience', label: 'Experience' },
   { id: 'contact', label: 'Contact' },
 ];
 </script>
@@ -23,7 +24,7 @@ const navItems = [
           Naufal Nabil
         </NuxtLink>
         <div class="flex items-center gap-10">
-          <nav class="flex items-center gap-9 text-base">
+          <nav class="flex items-center gap-5 text-sm sm:gap-9 sm:text-base">
             <NuxtLink
               v-for="item in navItems"
               :key="item.id"

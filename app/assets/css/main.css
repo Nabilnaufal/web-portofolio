@@ -223,6 +223,36 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .sheet-card.is-open::after { border-color: rgba(24, 92, 61, .7); }
 .sheet-card:hover { box-shadow: 6px 8px 0 rgba(38, 38, 34, .08); }
 
+.timeline { position: relative; }
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: .55rem;
+  bottom: 1.5rem;
+  left: 5px;
+  width: 2px;
+  background-image: repeating-linear-gradient(to bottom, rgba(38, 38, 34, .35) 0 6px, transparent 6px 11px);
+}
+.timeline-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.25rem minmax(0, 1fr);
+  gap: 1rem;
+  padding-bottom: 1.75rem;
+}
+.timeline-dot {
+  width: 12px;
+  height: 12px;
+  margin-top: .7rem;
+  border: 2px solid rgba(38, 38, 34, .55);
+  border-radius: 999px;
+  background: #f4f1e9;
+  transition: transform .5s cubic-bezier(.2, .7, .2, 1), background-color .5s ease, border-color .5s ease;
+}
+/* v-reveal adds .reveal; the dot pops in when the row is revealed. */
+.timeline-row.reveal .timeline-dot { transform: scale(.3); }
+.timeline-row.reveal.is-revealed .timeline-dot { transform: none; background: #185c3d; border-color: #185c3d; }
+
 .brand-mark {
   width: 2.4rem;
   height: 2.4rem;
