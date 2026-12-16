@@ -1,39 +1,65 @@
 <script setup>
-import { experience } from '~/data/portfolio';
+import { experience, experiencePhotos } from '~/data/portfolio';
 </script>
 
 <template>
   <section class="mx-auto w-full max-w-[1416px] px-5 pb-20 pt-12 sm:px-8 lg:pt-16">
     <p class="type-hand text-xl text-green">— Experience</p>
-    <h1 class="type-title display-title mt-3 max-w-3xl" data-shadow="What I've been building." v-reveal v-hatch>What I've been building.</h1>
+    <h1 class="type-title display-title mt-3 max-w-3xl" data-shadow="Beyond the code." v-reveal v-hatch>Beyond the code.</h1>
     <p class="type-body mt-4 max-w-xl text-ink/70" v-reveal="80">
-      A timeline of the work behind the projects — web systems, mobile apps, and the tooling I keep using.
+      Competitions, bootcamps, and community programs I've taken part in outside of shipping projects.
     </p>
 
     <ol class="timeline mt-12">
-      <li v-for="(item, index) in experience" :key="item.role" class="timeline-row" v-reveal="index * 60">
+      <li v-for="(item, index) in experience" :key="item.title" class="timeline-row" v-reveal="index * 60">
         <span class="timeline-dot" aria-hidden="true"></span>
-        <article class="sheet-card p-5 sm:p-7" v-tilt="2">
-          <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-            <p class="type-mono text-green">{{ item.period }}</p>
-            <p class="type-hand text-lg text-green">{{ item.context }}</p>
+        <article class="sheet-card p-5 sm:p-7">
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <span class="type-mono text-green">{{ item.date }}</span>
+            <span
+              class="type-mono border px-2 py-1"
+              :class="item.kind === 'Award' ? 'border-green/40 bg-green/10 text-green' : 'border-line bg-paper text-muted'"
+            >
+              {{ item.kind }}
+            </span>
           </div>
-          <h2 class="mt-2 text-2xl font-semibold tracking-tight">{{ item.role }}</h2>
+          <h2 class="mt-3 text-2xl font-semibold tracking-tight">{{ item.title }}</h2>
+          <p class="type-hand mt-1 text-lg text-green">{{ item.organizer }}</p>
           <p class="type-sub mt-2 max-w-2xl text-ink/70">{{ item.summary }}</p>
-          <ul class="mt-4 space-y-2 border-t border-line pt-4">
-            <li v-for="point in item.points" :key="point" class="flex gap-3 text-sm leading-6 text-ink/75">
-              <span class="mt-[.55rem] size-1.5 shrink-0 rounded-full bg-green/70" aria-hidden="true"></span>
-              {{ point }}
-            </li>
-          </ul>
-          <p class="type-mono mt-5 text-muted">{{ item.stack }}</p>
         </article>
       </li>
     </ol>
 
+    <section class="mt-16">
+      <p class="type-hand text-xl text-green">— Photos</p>
+      <h2 class="type-title display-title mt-3" data-shadow="Moments and certificates." v-reveal v-hatch>Moments and certificates.</h2>
+
+      <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <figure
+          v-for="(photo, index) in experiencePhotos"
+          :key="photo.src"
+          class="sheet-card group"
+          v-reveal="index * 50"
+        >
+          <div class="aspect-[4/3] overflow-hidden border-b border-line bg-[#ece8dd]">
+            <img
+              :src="photo.src"
+              :alt="photo.caption"
+              class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+              loading="lazy"
+            />
+          </div>
+          <figcaption class="flex items-start justify-between gap-3 p-4">
+            <span class="type-sub text-ink/75">{{ photo.caption }}</span>
+            <span class="type-mono shrink-0 border border-line bg-paper px-2 py-1 text-green">{{ photo.tag }}</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
     <section class="mt-16 flex flex-col gap-5 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between" v-reveal>
       <p class="type-body max-w-xl text-ink/70">
-        Want the short version, or the details behind any of these? I'm happy to walk through them.
+        Want the short version, or the story behind any of these? I'm happy to walk through them.
       </p>
       <NuxtLink class="btn btn-dark shrink-0" to="/contact">Get in touch ↗</NuxtLink>
     </section>

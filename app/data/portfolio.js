@@ -1,69 +1,71 @@
 export const experience = [
   {
-    period: '2026 — now',
-    role: 'Open-source developer tooling',
-    context: 'Neovim · Lua',
-    summary:
-      'Publishing small tools that remove friction from daily Flutter and CLI workflows, plus the dotfiles I actually run.',
-    points: [
-      'pubspec-assist.nvim — Telescope-powered pub.dev search and package manager inside Neovim.',
-      'simulator-mobile.nvim — launch and manage Android virtual devices without leaving the editor.',
-      'codex-panel.nvim and Hyprland dotfiles — a reproducible daily setup on Arch Linux.',
-    ],
-    stack: 'Lua · Neovim · Shell',
+    date: '2026',
+    kind: 'Award',
+    title: 'Juara II — Cerdas Cermat',
+    organizer: 'IEC & EXPO Competition 2026',
+    summary: 'Second place in the cerdas cermat (quick-wit) competition at IEC & EXPO 2026.',
+    photo: '/experience/cerdas-cermat.jpg',
   },
   {
-    period: 'Oct — Nov 2026',
-    role: 'Campus marketplace product work',
-    context: 'POLMED student businesses',
-    summary:
-      'Built multi-vendor platforms where students open a shop, sell products or services, and deliver around campus.',
-    points: [
-      'business-development — marketplace for products, services, shops, and preloved items.',
-      'Mahapreneur — multi-vendor storefronts with product, service, and on-campus delivery flows.',
-      'Kawan Tenang — anonymous mental-health support with a forum, private counseling, and face verification.',
-    ],
-    stack: 'Laravel · Vue · Nuxt',
+    date: '2026',
+    kind: 'Event',
+    title: 'IEC & EXPO 2026 participant',
+    organizer: 'Informatics expo and competition series',
+    summary: 'Took part in the 2026 IEC & EXPO competition series alongside the cerdas cermat team.',
+    photo: '/experience/iec-2026.jpg',
   },
   {
-    period: 'Aug — Oct 2026',
-    role: 'Mobile app development',
-    context: 'Flutter · Firebase · Supabase',
-    summary:
-      'Shipped Flutter apps for barbershop commerce and soil analysis, backed by managed backends and a FastAPI service.',
-    points: [
-      'SalonHub v2 — barbershop commerce app with Firebase and Supabase data.',
-      'SoilSense (farm-thrive) — soil measurement app with a FastAPI backend and crop recommendations.',
-      'Shared public Flutter curricula covering 67 modules from Dart basics to GetX, Firebase, and Supabase.',
-    ],
-    stack: 'Flutter · Dart · Firebase · FastAPI',
+    date: '2025',
+    kind: 'Community',
+    title: 'GDGoC Study Jam 1.0 — Member',
+    organizer: 'Google Developer Groups on Campus, Widyatama University',
+    summary: 'Active member of Study Jam 1.0 and completed the GDGoC mini project.',
+    photo: '/experience/gdg-study-jam.jpg',
   },
   {
-    period: 'May — Aug 2026',
-    role: 'Full-stack web systems',
-    context: 'Village institutions and local businesses',
-    summary:
-      'Built Laravel systems for a village government and local UMKM, including payments, email, and late-fee rules.',
-    points: [
-      'webProfile-Desa and webBumdes — village profile and enterprise portals for Desa Marindal 2.',
-      'MsLibrary — digital library with membership payments and Resend email notifications.',
-      'Sibayak Adventure and web-mobile-expedisi — gear rental and freight management with payment and billing flows.',
-    ],
-    stack: 'Laravel · PHP · MySQL · Midtrans · Resend',
+    date: 'Oct 2025',
+    kind: 'Webinar',
+    title: 'WIREGIT — GitHub & project management',
+    organizer: 'HMPS Manajemen Informatika, Politeknik Negeri Medan',
+    summary: 'Webinar on effective collaboration: using GitHub and project management in technology projects.',
+    photo: '/experience/wiregit.jpg',
   },
   {
-    period: '2025 — early 2026',
-    role: 'Foundation and self-taught practice',
-    context: 'Medan, Indonesia',
-    summary:
-      'Started from Linux tooling and language exercises, then worked up to full products and shared learning notes.',
-    points: [
-      'Native PHP MVC, Java Android puzzle game, and a C++ basics syllabus.',
-      'LazyVim, NvChad, Starship, and Hyprland configurations used daily.',
-      'Learning documentation published as public references for other beginners.',
-    ],
-    stack: 'PHP · Java · C++ · Lua',
+    date: 'May 2025',
+    kind: 'Workshop',
+    title: 'Tailwind 101 — Ngoding UI Sekejap Mata',
+    organizer: 'HMPS Manajemen Informatika, Politeknik Negeri Medan',
+    summary: 'Hands-on Tailwind CSS workshop on building interfaces quickly.',
+    photo: '/experience/tailwind-101.jpg',
   },
+  {
+    date: '2024 — 2025',
+    kind: 'Bootcamp',
+    title: 'Samsung Innovation Campus — Batch 6',
+    organizer: 'Samsung Innovation Campus',
+    summary: 'Completed the AI in Everyday Life program, batch 6 of 2024/2025.',
+    photo: '/experience/samsung-innovation.jpg',
+  },
+  {
+    date: 'Oct 2024',
+    kind: 'Seminar',
+    title: 'Seminar Nasional DevForge',
+    organizer: 'HMPS Manajemen Informatika, Politeknik Negeri Medan',
+    summary: 'National seminar in Medan, 27 October 2024.',
+    photo: '/experience/devforge-2024.jpg',
+  },
+];
+
+export const experiencePhotos = [
+  { src: '/experience/cerdas-cermat.jpg', caption: 'Juara II Cerdas Cermat — IEC & EXPO 2026', tag: 'Award' },
+  { src: '/experience/iec-2026.jpg', caption: 'IEC & EXPO 2026 participant', tag: 'Event' },
+  { src: '/experience/gdg-study-jam.jpg', caption: 'GDGoC Widyatama — Study Jam 1.0 member', tag: 'Community' },
+  { src: '/experience/gdg-mini-project.jpg', caption: 'GDGoC mini project completion', tag: 'Community' },
+  { src: '/experience/samsung-innovation.jpg', caption: 'Samsung Innovation Campus Batch 6', tag: 'Bootcamp' },
+  { src: '/experience/wiregit.jpg', caption: 'WIREGIT — GitHub & project management', tag: 'Webinar' },
+  { src: '/experience/tailwind-101.jpg', caption: 'Tailwind 101 workshop', tag: 'Workshop' },
+  { src: '/experience/devforge-2024.jpg', caption: 'Seminar Nasional DevForge 2024', tag: 'Seminar' },
 ];
 
 export const projects = [
