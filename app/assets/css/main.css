@@ -123,6 +123,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 @media (min-width: 1024px) {
   .hero-copy, .hero-actions { grid-column: 1; }
   .hero-portrait { grid-column: 2; grid-row: 1 / span 2; }
+  .hero-parallax { grid-column: 2; grid-row: 1 / span 2; }
 }
 .type-title { font-family: 'Inter', sans-serif; font-size: clamp(2.25rem, 5vw, 3.75rem); font-weight: 700; line-height: 1.02; letter-spacing: -.035em; }
 .display-title {
@@ -253,6 +254,51 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .timeline-row.reveal .timeline-dot { transform: scale(.3); }
 .timeline-row.reveal.is-revealed .timeline-dot { transform: none; background: #185c3d; border-color: #185c3d; }
 
+.hero-parallax { width: 100%; }
+.hero-parallax .hero-portrait { margin-left: auto; }
+
+/* Horizontal scroll + scroll-linked parallax (progressive enhancement). */
+.photo-strip {
+  display: flex;
+  gap: 1.25rem;
+  padding-top: .5rem;
+  padding-bottom: 1.25rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(38, 38, 34, .35) transparent;
+}
+.photo-strip > * {
+  flex: 0 0 min(78vw, 26rem);
+  scroll-snap-align: center;
+}
+.photo-strip::-webkit-scrollbar { height: 8px; }
+.photo-strip::-webkit-scrollbar-thumb { background: rgba(38, 38, 34, .3); border-radius: 999px; }
+
+@supports (animation-timeline: view()) {
+  .parallax-soft {
+    animation: parallax-soft linear both;
+    animation-timeline: view();
+    animation-range: entry 0% exit 100%;
+  }
+  @keyframes parallax-soft {
+    from { transform: translateY(-2.5rem) scale(1.02); }
+    to { transform: translateY(2.5rem) scale(.94); }
+  }
+}
+@supports (animation-timeline: view(inline)) {
+  .photo-strip .photo-card {
+    animation: photo-in linear both;
+    animation-timeline: view(inline);
+    animation-range: entry 0% entry 100%;
+  }
+  @keyframes photo-in {
+    from { transform: scale(.88) translateY(10px); opacity: .55; }
+    to { transform: none; opacity: 1; }
+  }
+}
+
 .brand-mark {
   width: 2.4rem;
   height: 2.4rem;
@@ -369,4 +415,5 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .tilt { transition: none; }
   .display-title::before, .hatch::before { animation: none; }
+  .parallax-soft, .photo-strip .photo-card { animation: none; }
 }

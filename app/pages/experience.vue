@@ -32,14 +32,16 @@ import { experience, experiencePhotos } from '~/data/portfolio';
 
     <section class="mt-16">
       <p class="type-hand text-xl text-green">— Photos</p>
-      <h2 class="type-title display-title mt-3" data-shadow="Moments and certificates." v-reveal v-hatch>Moments and certificates.</h2>
+      <div class="mt-3 flex flex-wrap items-end justify-between gap-3">
+        <h2 class="type-title display-title" data-shadow="Moments and certificates." v-reveal v-hatch>Moments and certificates.</h2>
+        <p class="type-mono text-muted">drag / scroll →</p>
+      </div>
 
-      <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div class="photo-strip -mx-5 mt-8 px-5 sm:-mx-8 sm:px-8">
         <figure
-          v-for="(photo, index) in experiencePhotos"
+          v-for="photo in experiencePhotos"
           :key="photo.src"
-          class="sheet-card group"
-          v-reveal="index * 50"
+          class="photo-card sheet-card group"
         >
           <div class="aspect-[4/3] overflow-hidden border-b border-line bg-[#ece8dd]">
             <img

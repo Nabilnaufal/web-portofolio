@@ -44,13 +44,14 @@ const gear = [
     <div class="hero-grid mt-7 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(260px,360px)] lg:items-center">
       <div class="hero-copy">
         <h1 class="type-master hero-title max-w-4xl" v-reveal="80" v-hatch>
-          <span class="hatch" data-shadow="Fullstack website">Fullstack <span class="scribble">website</span></span><br />
+          <span class="hatch" data-shadow="Fullstack website">Fullstack <span
+              class="scribble">website</span></span><br />
           <span class="hatch" data-shadow="& Mobile Apps,">&amp; <span class="scribble">Mobile Apps</span>,</span><br />
           <span class="hatch" data-shadow="Build to last">Build to last</span>
         </h1>
         <p class="type-body mt-6 max-w-xl text-ink/75">
           I'm Naufal Nabil, a full-stack web and mobile developer based in Medan,Indonesia. I build complete
-          products from interface to API and data layer — with a focus on software desain & architecture,
+          products from interface to API and data layer — with a focus on software that stays simple,
           useful, and easy to maintain.
         </p>
       </div>
@@ -58,14 +59,16 @@ const gear = [
         <NuxtLink class="btn btn-dark" to="/work">View work ↗</NuxtLink>
         <NuxtLink class="btn btn-outline" to="/contact">Get in touch</NuxtLink>
       </div>
-      <figure class="hero-portrait" v-reveal="140" v-tilt="14">
-        <img class="portrait-base" src="~/assets/images/graphite-selfie.webp" alt="Naufal Nabil graphite portrait" />
-        <span class="portrait-lens" aria-hidden="true">
-          <img src="~/assets/images/retro-self-portrait.png" alt="" />
-        </span>
-        <span class="portrait-sheen" aria-hidden="true"></span>
-        <figcaption class="type-hand text-green">— that's me</figcaption>
-      </figure>
+      <div class="parallax-soft hero-parallax">
+        <figure class="hero-portrait" v-reveal="140" v-tilt="14">
+          <img class="portrait-base" src="~/assets/images/graphite-selfie.webp" alt="Naufal Nabil graphite portrait" />
+          <span class="portrait-lens" aria-hidden="true">
+            <img src="~/assets/images/retro-self-portrait.png" alt="" />
+          </span>
+          <span class="portrait-sheen" aria-hidden="true"></span>
+          <figcaption class="type-hand text-green">— that's me</figcaption>
+        </figure>
+      </div>
     </div>
 
     <div class="mt-12 grid gap-6 border-t border-line pt-8 sm:grid-cols-3" v-reveal>
@@ -126,10 +129,12 @@ const gear = [
       </div>
     </section>
 
-    <section class="mt-20 flex flex-col gap-5 border-t border-line pt-8 sm:flex-row sm:items-end sm:justify-between" v-reveal>
+    <section class="mt-20 flex flex-col gap-5 border-t border-line pt-8 sm:flex-row sm:items-end sm:justify-between"
+      v-reveal>
       <div>
         <p class="type-hand text-xl text-green">— Next</p>
-        <h2 class="display-title mt-2 text-3xl font-semibold tracking-tight" data-shadow="Tell me what you're trying to build." v-hatch>Tell me what you're trying to build.</h2>
+        <h2 class="display-title mt-2 text-3xl font-semibold tracking-tight"
+          data-shadow="Tell me what you're trying to build." v-hatch>Tell me what you're trying to build.</h2>
       </div>
       <NuxtLink class="btn btn-dark shrink-0" to="/contact">Start a conversation ↗</NuxtLink>
     </section>
