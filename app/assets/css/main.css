@@ -235,7 +235,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
   background-image: repeating-linear-gradient(to bottom, rgba(38, 38, 34, .35) 0 6px, transparent 6px 11px);
 }
 .timeline-row {
-  position: relative;
+  position: sticky;
+  top: calc(1.25rem + var(--row, 0) * .55rem);
+  z-index: calc(var(--row, 0) + 1);
   display: grid;
   grid-template-columns: 1.25rem minmax(0, 1fr);
   gap: 1rem;

@@ -11,7 +11,13 @@ import { experience, experiencePhotos } from '~/data/portfolio';
     </p>
 
     <ol class="timeline mt-12">
-      <li v-for="(item, index) in experience" :key="item.title" class="timeline-row" v-reveal="index * 60">
+      <li
+        v-for="(item, index) in experience"
+        :key="item.title"
+        class="timeline-row"
+        :style="{ '--row': index }"
+        v-reveal="index * 60"
+      >
         <span class="timeline-dot" aria-hidden="true"></span>
         <article class="sheet-card p-5 sm:p-7">
           <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
