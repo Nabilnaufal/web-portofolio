@@ -96,6 +96,8 @@ export default defineNuxtPlugin((nuxtApp) => {
       let targetY = 0;
       let currentX = 0;
       let currentY = 0;
+      let targetLift = 0;
+      let currentLift = 0;
       // Untransformed box, so the tilt target never chases its own rotated bounds.
       let box = { left: 0, top: 0, width: 1, height: 1 };
       el.classList.add('tilt');
@@ -115,6 +117,7 @@ export default defineNuxtPlugin((nuxtApp) => {
         const ease = 1 - Math.pow(1 - 0.5, elapsed / 16.7);
         currentX += (targetX - currentX) * ease;
         currentY += (targetY - currentY) * ease;
+        currentLift += (targetLift - currentLift) * ease;
         const x = currentX;
         const y = currentY;
         const w = box.width || el.offsetWidth;
@@ -129,10 +132,23 @@ export default defineNuxtPlugin((nuxtApp) => {
         el.style.setProperty('--lens-y', `${(py - w * 0.17).toFixed(1)}px`);
         el.style.setProperty('--sheen-x', `${(px - w / 2).toFixed(1)}px`);
         el.style.setProperty('--sheen-y', `${(py - h / 2).toFixed(1)}px`);
-        el.style.transform = `perspective(800px) rotateX(${(-y * max).toFixed(2)}deg) rotateY(${(x * max).toFixed(2)}deg) translateY(-8px) scale(1.015)`;
-        const settled = Math.abs(targetX - currentX) < 0.001 && Math.abs(targetY - currentY) < 0.001;
-        if (settled) lastTime = 0;
-        else frame = requestAnimationFrame(apply);
+        el.style.transform = `perspective(800px) rotateX(${(-y * max).toFixed(2)}deg) rotateY(${(x * max).toFixed(2)}deg) translateY(${(-8 * currentLift).toFixed(2)}px) scale(${(1 + 0.015 * currentLift).toFixed(4)})`;
+        const settled =
+          Math.abs(targetX - currentX) < 0.001 &&
+          Math.abs(targetY - currentY) < 0.001 &&
+          Math.abs(targetLift - currentLift) < 0.001;
+        if (settled) {
+          lastTime = 0;
+          // Rest fully upright so the card drops back down after the pointer leaves.
+          if (!targetLift && !targetX && !targetY) {
+            currentX = 0;
+            currentY = 0;
+            currentLift = 0;
+            el.style.transform = '';
+          }
+        } else {
+          frame = requestAnimationFrame(apply);
+        }
       }
 
       function onMove(event: PointerEvent) {
@@ -140,12 +156,14 @@ export default defineNuxtPlugin((nuxtApp) => {
         const cy = box.top + box.height / 2;
         targetX = (event.clientX - cx) / (box.width || 1);
         targetY = (event.clientY - cy) / (box.height || 1);
+        targetLift = 1;
         frame ||= requestAnimationFrame(apply);
       }
 
       function reset() {
         targetX = 0;
         targetY = 0;
+        targetLift = 0;
         frame ||= requestAnimationFrame(apply);
       }
 
@@ -153,12 +171,16 @@ export default defineNuxtPlugin((nuxtApp) => {
       el.addEventListener('pointerenter', measure);
       el.addEventListener('pointermove', onMove);
       el.addEventListener('pointerleave', reset);
+      el.addEventListener('pointercancel', reset);
+      window.addEventListener('blur', reset);
       window.addEventListener('scroll', measure, { passive: true });
       window.addEventListener('resize', measure);
       tiltCleanups.set(el, () => {
         el.removeEventListener('pointerenter', measure);
         el.removeEventListener('pointermove', onMove);
         el.removeEventListener('pointerleave', reset);
+        el.removeEventListener('pointercancel', reset);
+        window.removeEventListener('blur', reset);
         window.removeEventListener('scroll', measure);
         window.removeEventListener('resize', measure);
         if (frame) cancelAnimationFrame(frame);
