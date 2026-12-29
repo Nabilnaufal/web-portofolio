@@ -1,6 +1,7 @@
 export default defineNuxtConfig({
   compatibilityDate: '2026-12-04',
   devtools: { enabled: false },
+  modules: ['@vercel/analytics/nuxt'],
   css: [
     '@fontsource/inter/latin-400.css',
     '@fontsource/inter/latin-500.css',
