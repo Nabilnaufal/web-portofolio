@@ -481,15 +481,21 @@ html.theme-transition *::after {
   transition: background-color .4s ease, color .4s ease, border-color .4s ease !important;
 }
 
-::view-transition { background: var(--paper); }
-::view-transition-old(root), ::view-transition-new(root) {
-  animation-duration: .42s;
-  animation-timing-function: cubic-bezier(.2, .7, .2, 1);
+/* Hyprland-style wallpaper switch: old theme stays, new theme grows as a circle from center. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
-::view-transition-old(root) { animation-name: theme-out; }
-::view-transition-new(root) { animation-name: theme-in; }
-@keyframes theme-out { to { opacity: 0; transform: scale(.985) translateY(-6px); } }
-@keyframes theme-in { from { opacity: 0; transform: scale(1.015) translateY(8px); } }
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) {
+  z-index: 2;
+  animation: theme-reveal .9s cubic-bezier(.33, 1, .68, 1) both;
+}
+@keyframes theme-reveal {
+  from { clip-path: circle(0% at 50% 50%); }
+  to { clip-path: circle(150% at 50% 50%); }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
