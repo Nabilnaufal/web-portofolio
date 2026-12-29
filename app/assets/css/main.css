@@ -304,7 +304,17 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .hero-parallax { width: 100%; }
 .hero-parallax .hero-portrait { margin-left: auto; }
 
-/* Horizontal scroll + scroll-linked parallax (progressive enhancement). */
+/* Pinned horizontal gallery: vertical scroll drives the strip sideways. */
+.photo-pin { position: relative; }
+.photo-pin-sticky {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+}
 .photo-strip {
   display: flex;
   gap: 1.25rem;
@@ -312,16 +322,14 @@ button, a { -webkit-tap-highlight-color: transparent; }
   padding-bottom: 1.25rem;
   overflow-x: auto;
   overscroll-behavior-x: contain;
-  scroll-snap-type: x proximity;
-  scrollbar-width: thin;
-  scrollbar-color: rgb(var(--ink-rgb) / .35) transparent;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
 }
 .photo-strip > * {
   flex: 0 0 min(78vw, 26rem);
-  scroll-snap-align: center;
 }
-.photo-strip::-webkit-scrollbar { height: 8px; }
-.photo-strip::-webkit-scrollbar-thumb { background: rgb(var(--ink-rgb) / .3); border-radius: 999px; }
+.photo-strip::-webkit-scrollbar { display: none; }
 
 @supports (animation-timeline: view()) {
   .parallax-soft {
@@ -504,6 +512,10 @@ html.theme-transition *::after {
   .tilt { transition: none; }
   .display-title::before, .hatch::before { animation: none; }
   .parallax-soft, .photo-strip .photo-card { animation: none; }
+  .photo-pin { height: auto !important; }
+  .photo-pin-sticky { position: static; min-height: 0; }
+  .photo-strip { scrollbar-width: thin; }
+  .photo-strip::-webkit-scrollbar { display: block; height: 8px; }
   html.theme-transition * { transition: none !important; }
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
 }

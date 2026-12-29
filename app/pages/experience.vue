@@ -1,5 +1,56 @@
 <script setup>
 import { experience, experiencePhotos } from '~/data/portfolio';
+
+const galleryOuter = ref(null);
+const gallerySticky = ref(null);
+const galleryStrip = ref(null);
+let galleryDistance = 0;
+let galleryFrame = 0;
+let galleryObserver = null;
+
+function syncGalleryLayout() {
+  const outer = galleryOuter.value;
+  const sticky = gallerySticky.value;
+  const strip = galleryStrip.value;
+  if (!outer || !sticky || !strip) return;
+  galleryDistance = Math.max(0, strip.scrollWidth - strip.clientWidth);
+  outer.style.height = `${sticky.offsetHeight + galleryDistance}px`;
+  updateGalleryScroll();
+}
+
+function updateGalleryScroll() {
+  galleryFrame = 0;
+  const outer = galleryOuter.value;
+  const strip = galleryStrip.value;
+  if (!outer || !strip || !galleryDistance) return;
+  const top = outer.getBoundingClientRect().top;
+  const progress = Math.min(1, Math.max(0, -top / galleryDistance));
+  strip.scrollLeft = progress * galleryDistance;
+}
+
+function onGalleryScroll() {
+  galleryFrame ||= requestAnimationFrame(updateGalleryScroll);
+}
+
+onMounted(() => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  syncGalleryLayout();
+  window.addEventListener('scroll', onGalleryScroll, { passive: true });
+  window.addEventListener('resize', syncGalleryLayout);
+  if ('ResizeObserver' in window) {
+    galleryObserver = new ResizeObserver(syncGalleryLayout);
+    if (gallerySticky.value) galleryObserver.observe(gallerySticky.value);
+    if (galleryStrip.value) galleryObserver.observe(galleryStrip.value);
+  }
+  document.fonts?.ready.then(syncGalleryLayout);
+});
+
+onBeforeUnmount(() => {
+  window.removeEventListener('scroll', onGalleryScroll);
+  window.removeEventListener('resize', syncGalleryLayout);
+  galleryObserver?.disconnect();
+  if (galleryFrame) cancelAnimationFrame(galleryFrame);
+});
 </script>
 
 <template>
@@ -36,32 +87,34 @@ import { experience, experiencePhotos } from '~/data/portfolio';
       </li>
     </ol>
 
-    <section class="mt-16">
-      <p class="type-hand text-xl text-green">— Photos</p>
-      <div class="mt-3 flex flex-wrap items-end justify-between gap-3">
-        <h2 class="type-title display-title" data-shadow="Moments and certificates." v-reveal v-hatch>Moments and certificates.</h2>
-        <p class="type-mono text-muted">drag / scroll →</p>
-      </div>
+    <section ref="galleryOuter" class="photo-pin -mx-5 mt-16 sm:-mx-8">
+      <div ref="gallerySticky" class="photo-pin-sticky px-5 sm:px-8">
+        <p class="type-hand text-xl text-green">— Photos</p>
+        <div class="mt-3 flex flex-wrap items-end justify-between gap-3">
+          <h2 class="type-title display-title" data-shadow="Moments and certificates." v-reveal v-hatch>Moments and certificates.</h2>
+          <p class="type-mono text-muted">scroll →</p>
+        </div>
 
-      <div class="photo-strip -mx-5 mt-8 px-5 sm:-mx-8 sm:px-8">
-        <figure
-          v-for="photo in experiencePhotos"
-          :key="photo.src"
-          class="photo-card sheet-card group"
-        >
-          <div class="aspect-[4/3] overflow-hidden border-b border-line bg-paper">
-            <img
-              :src="photo.src"
-              :alt="photo.caption"
-              class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-              loading="lazy"
-            />
-          </div>
-          <figcaption class="flex items-start justify-between gap-3 p-4">
-            <span class="type-sub text-ink/75">{{ photo.caption }}</span>
-            <span class="type-mono shrink-0 border border-line bg-paper px-2 py-1 text-green">{{ photo.tag }}</span>
-          </figcaption>
-        </figure>
+        <div ref="galleryStrip" class="photo-strip mt-8">
+          <figure
+            v-for="photo in experiencePhotos"
+            :key="photo.src"
+            class="photo-card sheet-card group"
+          >
+            <div class="aspect-[4/3] overflow-hidden border-b border-line bg-paper">
+              <img
+                :src="photo.src"
+                :alt="photo.caption"
+                class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                loading="lazy"
+              />
+            </div>
+            <figcaption class="flex items-start justify-between gap-3 p-4">
+              <span class="type-sub text-ink/75">{{ photo.caption }}</span>
+              <span class="type-mono shrink-0 border border-line bg-paper px-2 py-1 text-green">{{ photo.tag }}</span>
+            </figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
