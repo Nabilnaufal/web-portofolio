@@ -81,7 +81,7 @@ async function toggle(project) {
           :aria-expanded="expanded === project.repo"
           @click="toggle(project)"
         >
-          <div class="relative aspect-[2/1] overflow-hidden border-b border-line bg-[#ece8dd]">
+          <div class="relative aspect-[2/1] overflow-hidden border-b border-line bg-paper">
             <img
               :src="project.cover"
               :alt="`${project.name} repository preview`"

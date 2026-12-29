@@ -29,6 +29,13 @@ export default defineNuxtConfig({
           { name: 'description', content: 'Portfolio Naufal Nabil — Backend & Mobile Developer.' },
         ],
         link: [{ rel: 'icon', type: 'image/png', href: '/favicon.png' }],
+        script: [
+          {
+            innerHTML:
+              "try{var t=localStorage.getItem('theme');var d=t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;if(d)document.documentElement.classList.add('dark');}catch(e){}",
+            tagPosition: 'head',
+          },
+        ],
       },
   },
   routeRules: {

@@ -1,15 +1,16 @@
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./app/**/*.{vue,js,ts}', './nuxt.config.ts'],
+  darkMode: 'class',
   theme: {
     extend: {
       colors: {
-        ink: '#262622',
-        paper: '#f4f1e9',
-        sheet: '#fbfaf6',
-        green: '#185c3d',
-        muted: '#6c6a61',
-        line: '#d8d3c7',
+        ink: 'rgb(var(--ink-rgb) / <alpha-value>)',
+        paper: 'rgb(var(--paper-rgb) / <alpha-value>)',
+        sheet: 'rgb(var(--sheet-rgb) / <alpha-value>)',
+        green: 'rgb(var(--green-rgb) / <alpha-value>)',
+        muted: 'rgb(var(--muted-rgb) / <alpha-value>)',
+        line: 'rgb(var(--line-rgb) / <alpha-value>)',
       },
     },
   },

@@ -49,7 +49,7 @@ import { experience, experiencePhotos } from '~/data/portfolio';
           :key="photo.src"
           class="photo-card sheet-card group"
         >
-          <div class="aspect-[4/3] overflow-hidden border-b border-line bg-[#ece8dd]">
+          <div class="aspect-[4/3] overflow-hidden border-b border-line bg-paper">
             <img
               :src="photo.src"
               :alt="photo.caption"
