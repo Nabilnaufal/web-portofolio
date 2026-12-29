@@ -20,7 +20,7 @@ function toggleTheme() {
   const commit = () => {
     document.documentElement.classList.add('theme-transition');
     applyTheme(dark.value);
-    setTimeout(() => document.documentElement.classList.remove('theme-transition'), 450);
+    setTimeout(() => document.documentElement.classList.remove('theme-transition'), 950);
   };
   if (!reduced && document.startViewTransition) {
     document.startViewTransition(commit);
